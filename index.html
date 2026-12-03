@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深夜手当・残業代 計算機｜時給・月給対応</title>
+<meta name="description" content="時給・月給と勤務時間を入れるだけで、深夜割増（22時〜5時）・時間外（残業）・法定休日の割増をまとめて自動計算。夜勤・遅番のアルバイト、パートの給与チェックに。">
+<link rel="canonical" href="https://ysw4235.github.io/shinya-keisan/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ysw4235.github.io/shinya-keisan/">
+<meta property="og:title" content="深夜手当・残業代 計算機｜時給・月給対応">
+<meta property="og:description" content="時給・月給と勤務時間を入れるだけで、深夜・残業・休日の割増をまとめて自動計算。">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 実用ツール。落ち着いて正確、夜勤明けでも一目で読める
+   IDEA: タイムカード — 打刻した1日がそのまま色分けされた帯になる
+   PICTURE: 勤務時間の帯（通常・深夜・残業・休憩）と大きな支給額
+   COLOUR and TYPE: 白地に墨、深夜はインディゴ、残業はコーラル／Zen Kaku Gothic New + Noto Sans JP
+   LAYOUT: 上に結果と帯、下に入力、その下に割増率の解説とFAQ */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1119);--ink:light-dark(#16181d,#eceef5);--mut:light-dark(#5d6270,#9aa0b2);
+--line:light-dark(#e3e5ea,#262a38);--card:light-dark(#f4f5f8,#171a25);
+--n:light-dark(#3a36d8,#8a86ff);--ot:light-dark(#e5533d,#ff7a63);--otN:light-dark(#9c2f7e,#e06bc0);
+--hol:light-dark(#0f8f84,#3cc9bb);--holN:light-dark(#0b5b6e,#4aa6c4);--base:light-dark(#b9bfcc,#4a5068);--brk:light-dark(#eceef2,#22263a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+nav.site{border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav.site .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+nav.site a{color:var(--mut);text-decoration:none;padding:6px 0}
+nav.site a[aria-current]{color:var(--ink);font-weight:700}
+header.band{padding-bottom:8px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 8px;font-weight:900;text-wrap:balance}
+.lead{color:var(--mut);margin:0;max-width:62ch}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:end;margin-top:20px}
+.lbl{font-size:14px;color:var(--mut);font-weight:500}
+.big{font-size:clamp(44px,8vw,76px);font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.sub{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px}
+.sub b{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border-radius:16px;padding:20px}
+.tl{position:relative;height:56px;border-radius:10px;overflow:hidden;display:flex;background:var(--brk)}
+.tl span{height:100%;transition:flex-basis .25s}
+.tl .brk{background:repeating-linear-gradient(135deg,var(--brk) 0 6px,var(--line) 6px 12px)}
+.ticks{position:relative;height:22px;font-size:13px;color:var(--mut);margin-top:6px}
+.ticks i{position:absolute;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.ticks i:first-child{transform:none}.ticks i:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px;color:var(--mut)}
+.legend em{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button.p{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p:hover{border-color:var(--n)}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+input[type=number],input[type=time]{font:inherit;font-size:16px;height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+.chk{flex-direction:row!important;align-items:center;gap:10px!important;min-height:48px}
+.chk input{width:22px;height:22px;accent-color:var(--n)}
+.seg{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.seg legend{width:100%;margin-bottom:6px}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-weight:500}
+.seg input:checked+span{background:var(--n);border-color:var(--n);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--n);outline-offset:2px}
+body.m .hOnly,body:not(.m) .mOnly{display:none}
+.warn{color:var(--ot);font-size:14px;margin:10px 0 0;min-height:1em}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0}
+.ad{border:1px dashed var(--line);border-radius:12px;min-height:100px;display:grid;place-items:center;color:var(--mut);font-size:13px;margin:8px 0}
+h2{font-size:24px;line-height:1.25;margin:0 0 14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:8px 0 0;color:var(--mut)}
+footer{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.result,.cols{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tl span{transition:none}}
+</style>
+</head>
+<body>
+<nav class="site"><div class="wrap">
+  <a href="./" aria-current="page">深夜手当・残業代</a>
+  <a href="tedori.html">手取り</a>
+  <a href="zangyo.html">残業代（月間）</a>
+  <a href="bonus.html">ボーナス手取り</a>
+  <a href="yukyu.html">有給日数</a>
+  <a href="furusato.html">ふるさと納税</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+<h1>深夜手当・残業代 計算機</h1>
+<p class="lead">時給・月給と出勤・退勤時刻を入れるだけ。深夜割増（22時〜翌5時）、1日8時間を超える残業、法定休日の割増をまとめて計算します。</p>
+
+<div class="result">
+  <div>
+    <div class="lbl" id="lblTotal">この日の支給額（目安）</div>
+    <div class="big" id="total">¥0</div>
+    <div class="sub"><span><span id="lblExtra">うち割増分</span> <b id="extra">¥0</b></span><span>実働 <b id="work">0:00</b></span><span>深夜 <b id="night">0:00</b></span></div>
+  </div>
+  <div class="card">
+    <div class="tl" id="tl" aria-label="勤務時間の内訳"></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+</div></header>
+
+<section class="band" style="padding-top:20px"><div class="wrap">
+<div class="presets">
+  <button class="p" data-p="09:00,18:00,60,12:00">日勤 9:00–18:00</button>
+  <button class="p" data-p="17:00,02:00,60,21:00">遅番 17:00–翌2:00</button>
+  <button class="p" data-p="22:00,07:00,60,02:00">夜勤 22:00–翌7:00</button>
+  <button class="p" data-p="16:00,09:00,120,01:00">16時間夜勤 16:00–翌9:00</button>
+</div>
+<form id="f" autocomplete="off">
+  <fieldset class="seg" style="grid-column:1/-1"><legend class="lbl">給与形態</legend>
+    <label><input type="radio" name="mode" id="mH" value="h" checked><span>時給</span></label>
+    <label><input type="radio" name="mode" id="mM" value="m"><span>月給</span></label>
+  </fieldset>
+  <label class="f hOnly">時給（円）<input type="number" id="wage" min="0" step="1" inputmode="numeric" value="1200"></label>
+  <label class="f mOnly">月給（円）<input type="number" id="sal" min="0" step="1000" inputmode="numeric" value="250000"></label>
+  <label class="f mOnly">月平均所定労働時間<input type="number" id="hrs" min="1" step="0.1" inputmode="decimal" value="160"></label>
+  <p class="mOnly lbl" style="grid-column:1/-1;margin:0" id="rate"></p>
+  <label class="f">出勤時刻<input type="time" id="st" value="17:00"></label>
+  <label class="f">退勤時刻<input type="time" id="en" value="02:00"></label>
+  <label class="f">休憩（分）<input type="number" id="bm" min="0" step="5" inputmode="numeric" value="60"></label>
+  <label class="f">休憩開始<input type="time" id="bs" value="21:00"></label>
+  <label class="f chk"><input type="checkbox" id="hol"> 法定休日の出勤</label>
+</form>
+<p class="warn" id="warn"></p>
+
+<div class="card" style="margin-top:12px;padding:8px 16px">
+<table>
+<thead><tr><th>区分</th><th class="r">割増率</th><th class="r">時間</th><th class="r" id="thAmt">金額</th></tr></thead>
+<tbody id="rows"></tbody>
+<tfoot><tr><td>合計</td><td></td><td class="r" id="ftime"></td><td class="r" id="fsum"></td></tr></tfoot>
+</table>
+</div>
+<div class="ad">広告スペース</div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap cols">
+<div>
+<h2>割増率は重なると足し算になる</h2>
+<table>
+<thead><tr><th>働いた時間</th><th class="r">割増率</th></tr></thead>
+<tbody>
+<tr><td>深夜（22時〜翌5時）</td><td class="r">25%以上</td></tr>
+<tr><td>時間外（1日8時間超）</td><td class="r">25%以上</td></tr>
+<tr><td>時間外＋深夜</td><td class="r">50%以上</td></tr>
+<tr><td>法定休日</td><td class="r">35%以上</td></tr>
+<tr><td>法定休日＋深夜</td><td class="r">60%以上</td></tr>
+<tr><td>時間外が月60時間超</td><td class="r">50%以上</td></tr>
+</tbody></table>
+<p class="lbl" style="margin-top:10px">労働基準法第37条・割増賃金令にもとづく法定の最低ラインです。会社の規定でこれより高い場合があります。</p>
+</div>
+<div>
+<h2>よくある質問</h2>
+<details><summary>アルバイト・パートも深夜手当はもらえる？</summary><p>はい。雇用形態に関係なく、22時〜翌5時に働いた分には25%以上の割増が必要です。</p></details>
+<details><summary>休憩時間はどう扱われる？</summary><p>休憩中は労働時間に含まれないため、割増も付きません。この計算機では休憩開始時刻から指定した分数を差し引きます。</p></details>
+<details><summary>管理職でも深夜手当は出る？</summary><p>労基法上の管理監督者は時間外・休日の割増の対象外ですが、深夜割増は対象になります。</p></details>
+<details><summary>月給制の場合はどう計算する？</summary><p>月給（通勤手当・家族手当・住宅手当などを除く）を月平均所定労働時間で割って1時間あたりの賃金を出します。月平均所定労働時間は「（365日 − 年間休日）× 1日の所定労働時間 ÷ 12」で求められます。所定時間内の深夜労働は月給に含まれない25%分、残業と法定休日はそれぞれ125%・135%（深夜が重なると150%・160%）が上乗せされます。1日の所定労働時間は8時間として計算しています。</p></details>
+<details><summary>週40時間を超えた分は？</summary><p>週40時間超も時間外労働ですが、この計算機は1日単位の計算のため含めていません。月60時間超の50%も別途ご確認ください。</p></details>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<div class="ad">広告スペース</div>
+<p>計算結果は目安です。実際の支給額は就業規則・端数処理・各種手当によって異なります。</p>
+</div></footer>
+
+<script>
+{
+const K=[
+ {k:'base',n:'通常',r:1,c:'--base'},
+ {k:'n',n:'深夜',r:1.25,c:'--n'},
+ {k:'ot',n:'時間外',r:1.25,c:'--ot'},
+ {k:'otN',n:'時間外＋深夜',r:1.5,c:'--otN'},
+ {k:'hol',n:'休日',r:1.35,c:'--hol'},
+ {k:'holN',n:'休日＋深夜',r:1.6,c:'--holN'}];
+const $=id=>document.getElementById(id);
+const ids=['wage','st','en','bm','bs','hol','sal','hrs','mM'];
+const PAY_M={base:0,n:.25,ot:1.25,otN:1.5,hol:1.35,holN:1.6};
+const tm=s=>{if(!s)return null;const[h,m]=s.split(':').map(Number);return h*60+m};
+const hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const yen=v=>'¥'+Math.round(v).toLocaleString('ja-JP');
+const clock=t=>{const d=((t%1440)+1440)%1440;return hm(d).padStart(5,'0')};
+
+function calc(){
+ const mon=$('mM').checked;document.body.classList.toggle('m',mon);
+ const hourly=mon?Math.max(0,+$('sal').value||0)/Math.max(1,+$('hrs').value||160):Math.max(0,+$('wage').value||0);
+ $('rate').textContent=mon?`1時間あたりの賃金：${yen(hourly)}（月給 ÷ 月平均所定労働時間）`:'';
+ const wage=hourly,st=tm($('st').value),en=tm($('en').value);
+ const bm=Math.max(0,+$('bm').value||0),bs=tm($('bs').value),hol=$('hol').checked;
+ let warn='';
+ if(st==null||en==null){render([],0,0,wage,'出勤・退勤時刻を入れてください。');return}
+ let span=(en-st+1440)%1440;if(span===0)span=1440;
+ let bOff=null;
+ if(bm>0&&bs!=null){bOff=(bs-st+1440)%1440;if(bOff>=span){bOff=null;warn='休憩開始が勤務時間の外にあるため、休憩は差し引いていません。'}else if(bOff+bm>span)warn='休憩が退勤時刻をまたいでいます。退勤までの分だけ差し引きました。'}
+ const seg=[],cnt={};let worked=0;
+ for(let m=0;m<span;m++){
+  const tod=(st+m)%1440,night=tod>=1320||tod<300;let k;
+  if(bOff!=null&&m>=bOff&&m<bOff+bm)k='brk';
+  else{worked++;const ot=!hol&&worked>480;k=hol?(night?'holN':'hol'):ot?(night?'otN':'ot'):(night?'n':'base');cnt[k]=(cnt[k]||0)+1}
+  const last=seg[seg.length-1];if(last&&last.k===k)last.len++;else seg.push({k,len:1,from:m});
+ }
+ render(seg,span,st,wage,warn,cnt,worked);
+ try{localStorage.setItem('shinya2',JSON.stringify(ids.map(i=>$(i).type==='text'||$(i).type==='number'||$(i).type==='time'?$(i).value:$(i).checked)))}catch(e){}
+}
+
+function render(seg,span,st,wage,warn,cnt={},worked=0){
+ $('warn').textContent=warn;
+ $('tl').innerHTML=seg.map(s=>`<span class="${s.k==='brk'?'brk':''}" title="${clock(st+s.from)}〜${clock(st+s.from+s.len)}" style="flex:0 0 ${s.len/span*100}%;${s.k==='brk'?'':'background:var('+K.find(x=>x.k===s.k).c+')'}"></span>`).join('');
+ const marks=[{p:0,t:clock(st)}];
+ [1320,300].forEach(tod=>{for(let base=0;base<span;base+=1440){const off=((tod-st+1440)%1440)+base;const p=off/span;if(off<span&&p>.12&&p<.88)marks.push({p,t:clock(tod)})}});
+ marks.sort((a,b)=>a.p-b.p);if(span)marks.push({p:1,t:clock(st+span)});
+ $('ticks').innerHTML=span?marks.map(m=>`<i style="left:${m.p*100}%">${m.t}</i>`).join(''):'';
+ const used=K.filter(x=>cnt[x.k]);
+ $('legend').innerHTML=used.map(x=>`<span><em style="background:var(${x.c})"></em>${x.n}</span>`).join('')+(seg.some(s=>s.k==='brk')?'<span><em class="brk" style="background:var(--line)"></em>休憩</span>':'');
+ const mon=$('mM').checked;
+ $('lblTotal').textContent=mon?'この日の手当（月給に上乗せ・目安）':'この日の支給額（目安）';
+ $('lblExtra').textContent=mon?'1時間あたり':'うち割増分';
+ $('thAmt').textContent=mon?'上乗せ額':'金額';
+ let total=0,baseSum=0,night=0;
+ const rows=used.map(x=>{const amt=Math.round(wage*(mon?PAY_M[x.k]:x.r)*cnt[x.k]/60);total+=amt;baseSum+=wage*cnt[x.k]/60;if(x.k.includes('N')||x.k==='n')night+=cnt[x.k];
+  return `<tr><td><em style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(${x.c})"></em>${x.n}</td><td class="r">${Math.round((x.r-1)*100)}%</td><td class="r">${hm(cnt[x.k])}</td><td class="r">${yen(amt)}</td></tr>`});
+ $('rows').innerHTML=rows.join('')||'<tr><td colspan="4">勤務時間を入れると内訳が表示されます。</td></tr>';
+ $('ftime').textContent=hm(worked);$('fsum').textContent=yen(total);
+ $('total').textContent=yen(total);$('extra').textContent=mon?yen(wage):yen(Math.max(0,total-baseSum));
+ $('work').textContent=hm(worked);$('night').textContent=hm(night);
+}
+
+try{const s=JSON.parse(localStorage.getItem('shinya2'));if(Array.isArray(s))ids.forEach((i,n)=>{if(s[n]==null)return;if(typeof s[n]==='boolean'){$(i).checked=s[n];if(i==='mM'&&!s[n])$('mH').checked=true}else $(i).value=s[n]})}catch(e){}
+document.querySelectorAll('button.p').forEach(b=>b.addEventListener('click',()=>{const[a,c,d,e]=b.dataset.p.split(',');$('st').value=a;$('en').value=c;$('bm').value=d;$('bs').value=e;calc()}));
+$('f').addEventListener('input',calc);$('f').addEventListener('submit',e=>e.preventDefault());
+calc();
+}
+</script>
+</body>
+</html>

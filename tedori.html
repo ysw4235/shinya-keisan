@@ -75,8 +75,12 @@ footer{font-size:13px;color:var(--mut)}
 </head>
 <body>
 <nav class="site"><div class="wrap">
-  <a href="./">深夜手当・残業代 計算機</a>
-  <a href="tedori.html" aria-current="page">手取り計算機</a>
+  <a href="./">深夜手当・残業代</a>
+  <a href="tedori.html" aria-current="page">手取り</a>
+  <a href="zangyo.html">残業代（月間）</a>
+  <a href="bonus.html">ボーナス手取り</a>
+  <a href="yukyu.html">有給日数</a>
+  <a href="furusato.html">ふるさと納税</a>
 </div></nav>
 
 <header class="band"><div class="wrap">
@@ -160,8 +164,8 @@ const yen=v=>'¥'+Math.round(v).toLocaleString('ja-JP');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fl=(v,u)=>Math.floor(v/u)*u;
 
-// 給与所得控除（所得税：令和8年分は最低74万円／住民税：最低65万円）
-function kojo(x,res){if(x<=(res?1900000:2200000))return res?650000:740000;if(x<=3600000)return x*.3+80000;if(x<=6600000)return x*.2+440000;if(x<=8500000)return x*.1+1100000;return 1950000}
+// 給与所得控除（令和8年分の所得税・令和9年度の住民税とも最低74万円）
+function kojo(x,res){if(x<=2200000)return 740000;if(x<=3600000)return x*.3+80000;if(x<=6600000)return x*.2+440000;if(x<=8500000)return x*.1+1100000;return 1950000}
 // 所得税の基礎控除（令和8年分）
 function kiso(g){if(g<=1320000)return 1040000;if(g<=3360000)return 880000;if(g<=4890000)return 680000;if(g<=6550000)return 670000;if(g<=23500000)return 620000;if(g<=24000000)return 480000;if(g<=24500000)return 320000;if(g<=25000000)return 160000;return 0}
 function itax(t){const B=[[1950000,.05,0],[3300000,.1,97500],[6950000,.2,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.4,2796000],[Infinity,.45,4796000]];const[,r,d]=B.find(b=>t<=b[0]);return Math.max(0,t*r-d)}
