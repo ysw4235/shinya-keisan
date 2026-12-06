@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ボーナス 手取り計算機｜2026年 令和8年分対応</title>
+<meta name="description" content="ボーナスの額面と前月の給与を入れるだけで、社会保険料と所得税を引いた賞与の手取りを計算。令和8年分の算出率の表、都道府県別の健康保険料率に対応。">
+<link rel="canonical" href="https://ysw4235.github.io/shinya-keisan/bonus.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ysw4235.github.io/shinya-keisan/bonus.html">
+<meta property="og:title" content="ボーナス 手取り計算機｜2026年 令和8年分対応">
+<meta property="og:description" content="ボーナスの額面と前月の給与を入れるだけで、社会保険料と所得税を引いた賞与の手取りを計算。令和8年分の算出率の表、都道府県別の健康保険料率に対応。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ysw4235.github.io/shinya-keisan/ogp-bonus.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://ysw4235.github.io/shinya-keisan/ogp-bonus.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%233a36d8%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 実用ツール／IDEA 賞与明細／PICTURE 額面の帯と大きな手取り額／COLOUR 白地に墨、手取りはインディゴ、保険は青緑、税はコーラル／LAYOUT 結果→入力→表→解説 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1119);--ink:light-dark(#16181d,#eceef5);--mut:light-dark(#5d6270,#9aa0b2);
+--line:light-dark(#e3e5ea,#262a38);--card:light-dark(#f4f5f8,#171a25);
+--n:light-dark(#3a36d8,#8a86ff);
+--c1:light-dark(#0f8f84,#3cc9bb);--c2:light-dark(#4fb3a9,#2f9e93);--c3:light-dark(#8fd0c9,#21756d);--c4:light-dark(#0b5b6e,#4aa6c4);--c5:light-dark(#6aa7b8,#2c6f86);
+--t1:light-dark(#e5533d,#ff7a63);--t2:light-dark(#f2a08f,#c0513f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+nav.site{border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav.site .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+nav.site a{color:var(--mut);text-decoration:none;padding:6px 0}
+nav.site a[aria-current]{color:var(--ink);font-weight:700}
+header.band{padding-bottom:8px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 8px;font-weight:900;text-wrap:balance}
+.lead{color:var(--mut);margin:0;max-width:62ch}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:end;margin-top:20px}
+.lbl{font-size:14px;color:var(--mut);font-weight:500}
+.big{font-size:clamp(44px,8vw,76px);font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.sub{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px}
+.sub b{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border-radius:16px;padding:20px}
+.bar{height:56px;border-radius:10px;overflow:hidden;display:flex;background:var(--line)}
+.bar span{height:100%;transition:flex-basis .25s}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px;color:var(--mut)}
+.legend em,.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+input[type=number],select{font:inherit;font-size:16px;height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+.chk{flex-direction:row!important;align-items:center;gap:10px!important;min-height:48px}
+.chk input{width:22px;height:22px;accent-color:var(--n)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-bottom:0}
+.ad{border:1px dashed var(--line);border-radius:12px;min-height:100px;display:grid;place-items:center;color:var(--mut);font-size:13px;margin:8px 0}
+h2{font-size:24px;line-height:1.25;margin:0 0 14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:8px 0 0;color:var(--mut)}
+footer{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.result,.cols{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+.seg{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.seg legend{width:100%;margin-bottom:6px}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-weight:500}
+.seg input:checked+span{background:var(--n);border-color:var(--n);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--n);outline-offset:2px}
+body.m .hOnly,body:not(.m) .mOnly{display:none}
+input[type=date]{font:inherit;font-size:16px;height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.warn{color:var(--t1);font-size:14px;margin:10px 0 0;min-height:1em}
+tr.now td{background:light-dark(#ecebff,#22214a);font-weight:700}
+.hb{height:14px;border-radius:4px;background:var(--n)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ボーナスの手取りは何割？", "acceptedAnswer": {"@type": "Answer", "text": "扶養なしの会社員なら、額面の8割前後が目安です。前月の給与が高い人ほど所得税の率が上がり、手取りの割合は下がります。"}}, {"@type": "Question", "name": "社会保険料に上限はある？", "acceptedAnswer": {"@type": "Answer", "text": "厚生年金は1回の賞与につき150万円、健康保険は年度の累計573万円が上限です（標準賞与額）。"}}, {"@type": "Question", "name": "前月に給与がない場合は？", "acceptedAnswer": {"@type": "Answer", "text": "前月の給与がない場合や、ボーナスが前月給与の10倍を超える場合は、月額表を使う特別な計算になります。この計算機では通常の計算方法で表示しています。"}}, {"@type": "Question", "name": "毎月の手取りも知りたい", "acceptedAnswer": {"@type": "Answer", "text": "手取り計算機で毎月と年間の手取りを計算できます。"}}]}</script>
+</head>
+<body>
+<nav class="site"><div class="wrap">
+  <a href="./">深夜手当・残業代</a>
+  <a href="tedori.html">手取り</a>
+  <a href="zangyo.html">残業代（月間）</a>
+  <a href="bonus.html" aria-current="page">ボーナス手取り</a>
+  <a href="yukyu.html">有給日数</a>
+  <a href="furusato.html">ふるさと納税</a>
+</div></nav>
+<header class="band"><div class="wrap">
+<h1>ボーナス 手取り計算機</h1>
+<p class="lead">賞与の額と前月の給与を入れるだけ。健康保険・厚生年金・雇用保険と、国税庁の算出率の表（令和8年分）による所得税を差し引いた手取りを計算します。</p>
+<div class="result">
+  <div>
+    <div class="lbl">ボーナスの手取り（目安）</div>
+    <div class="big" id="net">¥0</div>
+    <div class="sub"><span>手取り率 <b id="ratio">0%</b></span><span>所得税の率 <b id="rate">0%</b></span></div>
+  </div>
+  <div class="card">
+    <div class="bar" id="bar" aria-label="賞与の内訳"></div>
+    <div class="ends"><span>額面 <b id="gross">¥0</b></span><span>天引き計 <b id="ded">¥0</b></span></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+</div></header>
+<section class="band" style="padding-top:20px"><div class="wrap">
+<form id="f" autocomplete="off">
+  <label class="f">ボーナスの額面（円）<input type="number" id="bonus" min="0" step="10000" inputmode="numeric" value="500000"></label>
+  <label class="f">前月の給与の総支給額（円）<input type="number" id="pay" min="0" step="1000" inputmode="numeric" value="300000"></label>
+  <label class="f">年齢<input type="number" id="age" min="15" max="80" inputmode="numeric" value="35"></label>
+  <label class="f">都道府県（協会けんぽ）<select id="pref"></select></label>
+  <label class="f">扶養親族等の数（16歳以上・配偶者含む）<select id="fy"><option value="0">0人</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option></select></label>
+</form>
+<p class="warn" id="warn"></p>
+<div class="card" style="margin-top:12px;padding:8px 16px">
+<table><thead><tr><th>項目</th><th class="r">金額</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<p class="lbl" style="margin-top:10px">協会けんぽ加入の会社員として計算しています。扶養親族等が4人以上の場合は、国税庁の算出率の表をご確認ください。</p>
+<div class="ad">広告スペース</div>
+</div></section>
+<section class="band" style="background:var(--card)"><div class="wrap cols">
+<div>
+<h2>ボーナスの所得税は前月の給与で決まる</h2>
+<p>ボーナスにかかる所得税は、前月の給与から社会保険料を引いた金額と扶養人数で「賞与の金額に乗ずべき率」が決まり、ボーナスから社会保険料を引いた額にその率を掛けて計算します。前月の給与が高いほど率も高くなります。</p>
+<p class="lbl">住民税はボーナスからは引かれず、毎月の給与から天引きされます。</p>
+</div>
+<div>
+<h2>よくある質問</h2>
+<details><summary>ボーナスの手取りは何割？</summary><p>扶養なしの会社員なら、額面の8割前後が目安です。前月の給与が高い人ほど所得税の率が上がり、手取りの割合は下がります。</p></details>
+<details><summary>社会保険料に上限はある？</summary><p>厚生年金は1回の賞与につき150万円、健康保険は年度の累計573万円が上限です（標準賞与額）。</p></details>
+<details><summary>前月に給与がない場合は？</summary><p>前月の給与がない場合や、ボーナスが前月給与の10倍を超える場合は、月額表を使う特別な計算になります。この計算機では通常の計算方法で表示しています。</p></details>
+<details><summary>毎月の手取りも知りたい</summary><p><a href="tedori.html">手取り計算機</a>で毎月と年間の手取りを計算できます。</p></details>
+</div>
+</div></section>
+<footer class="band"><div class="wrap"><div class="ad">広告スペース</div><p>計算結果は目安です。健康保険料率は協会けんぽの令和8年度都道府県単位保険料率、所得税は国税庁「賞与に対する源泉徴収税額の算出率の表（令和8年分）」の甲欄（扶養親族等0〜3人）をもとにしています。</p></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const yen=v=>'¥'+Math.round(v).toLocaleString('ja-JP');
+const PREF=[["北海道",10.28],["青森県",9.85],["岩手県",9.51],["宮城県",10.10],["秋田県",10.01],["山形県",9.75],["福島県",9.50],["茨城県",9.52],["栃木県",9.82],["群馬県",9.68],["埼玉県",9.67],["千葉県",9.73],["東京都",9.85],["神奈川県",9.92],["新潟県",9.21],["富山県",9.59],["石川県",9.70],["福井県",9.71],["山梨県",9.55],["長野県",9.63],["岐阜県",9.80],["静岡県",9.61],["愛知県",9.93],["三重県",9.77],["滋賀県",9.88],["京都府",9.89],["大阪府",10.13],["兵庫県",10.12],["奈良県",9.91],["和歌山県",10.06],["鳥取県",9.86],["島根県",9.94],["岡山県",10.05],["広島県",9.78],["山口県",10.15],["徳島県",10.24],["香川県",10.02],["愛媛県",9.98],["高知県",10.05],["福岡県",10.11],["佐賀県",10.55],["長崎県",10.06],["熊本県",10.08],["大分県",10.08],["宮崎県",9.77],["鹿児島県",10.13],["沖縄県",9.44]];
+const KID=0.0023,CARE=0.0162,PEN=0.183,EMP=0.005;
+const RV=[0,2.042,4.084,6.126,8.168,10.210,12.252,14.294,16.336,18.378,20.420,22.462,24.504,26.546,28.588,30.630,32.672,35.735,38.798,41.861,45.945];
+const RT={0:[82,94,260,309,342,372,402,433,520,605,684,715,752,795,854,922,1318,1521,2621,3495],1:[107,250,289,346,373,401,430,463,520,621,705,739,778,821,882,952,1342,1526,2645,3527],2:[143,276,321,377,400,426,457,492,525,636,728,764,804,848,910,983,1367,1526,2669,3559],3:[181,300,354,405,424,452,484,517,550,651,751,788,830,876,938,1013,1391,1538,2693,3590]};
+const ids=['bonus','pay','age','pref','fy'];
+$('pref').innerHTML=PREF.map(([n,r],i)=>`<option value="${i}">${n}（${r.toFixed(2)}%）</option>`).join('');$('pref').value='26';
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function calc(){
+ const bonus=Math.max(0,+$('bonus').value||0),pay=Math.max(0,+$('pay').value||0),age=+$('age').value||35;
+ const r=PREF[+$('pref').value][1]/100,care=age>=40&&age<65;
+ const sb=Math.floor(bonus/1000)*1000,bH=Math.min(sb,5730000),bP=Math.min(sb,1500000);
+ const d={h:bH*r/2,k:bH*KID/2,c:care?bH*CARE/2:0,p:bP*PEN/2,e:bonus*EMP};
+ for(const k in d)d[k]=Math.round(d[k]);
+ const soc=d.h+d.k+d.c+d.p+d.e;
+ const sH=clamp(pay,58000,1390000),sP=clamp(pay,88000,650000);
+ const prev=pay-Math.round(sH*r/2+sH*KID/2+(care?sH*CARE/2:0)+sP*PEN/2+pay*EMP);
+ const T=RT[+$('fy').value]||RT[0];let ix=T.findIndex(x=>prev<x*1000);if(ix<0)ix=20;const rate=RV[ix];
+ d.i=Math.floor(Math.max(0,bonus-soc)*rate/100);
+ $('warn').textContent=pay<=0?'前月の給与がない場合は特別な計算方法になります。この結果は参考値です。':(bonus-soc>prev*10?'ボーナスが前月給与（社会保険料控除後）の10倍を超えるため、実際は特別な計算方法になります。この結果は参考値です。':'');
+ const L=[['h','健康保険','--c1'],['k','子ども・子育て支援金','--c3'],['c','介護保険','--c5'],['p','厚生年金','--c4'],['e','雇用保険','--c2'],['i','所得税','--t1']].filter(([k])=>d[k]>0);
+ const ded=L.reduce((s,[k])=>s+d[k],0),net=bonus-ded;
+ $('net').textContent=yen(net);$('ratio').textContent=bonus?(net/bonus*100).toFixed(1)+'%':'0%';$('rate').textContent=rate.toFixed(3)+'%';
+ $('gross').textContent=yen(bonus);$('ded').textContent=yen(ded);
+ const seg=[['手取り','--n',net],...L.map(([k,n,c])=>[n,c,d[k]])].filter(s=>s[2]>0);
+ $('bar').innerHTML=bonus?seg.map(([n,c,v])=>`<span title="${n} ${yen(v)}" style="flex:0 0 ${v/bonus*100}%;background:var(${c})"></span>`).join(''):'';
+ $('legend').innerHTML=seg.map(([n,c])=>`<span><em style="background:var(${c})"></em>${n}</span>`).join('');
+ $('rows').innerHTML=`<tr><td>ボーナス額面</td><td class="r">${yen(bonus)}</td></tr>`+L.map(([k,n,c])=>`<tr><td><span class="sw" style="background:var(${c})"></span>${n}</td><td class="r">−${yen(d[k]).slice(1)}</td></tr>`).join('')+`<tr class="tot"><td>手取り</td><td class="r">${yen(net)}</td></tr>`;
+ try{localStorage.setItem('bonus',JSON.stringify(ids.map(i=>$(i).value)))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem('bonus'));if(Array.isArray(s))ids.forEach((i,k)=>{if(s[k]!=null)$(i).value=s[k]})}catch(e){}
+$('f').addEventListener('input',calc);$('f').addEventListener('submit',e=>e.preventDefault());calc();
+}
+</script>
+</body>
+</html>
