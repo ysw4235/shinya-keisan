@@ -20,59 +20,128 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE 実用／IDEA 給与明細の見本／PICTURE 額面の帯と大きな手取り月額／COLOUR 白地に墨、手取りはインディゴ／LAYOUT 結果→内訳→家族別→ふるさと→関連 */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1119);--ink:light-dark(#16181d,#eceef5);--mut:light-dark(#5d6270,#9aa0b2);
---line:light-dark(#e3e5ea,#262a38);--card:light-dark(#f4f5f8,#171a25);
---n:light-dark(#3a36d8,#8a86ff);
+--bg:light-dark(#ffffff,#0e1018);--ink:light-dark(#14161f,#eceef6);--mut:light-dark(#5b6070,#9ba1b4);
+--line:light-dark(#e4e6ee,#262a3a);--soft:light-dark(#f4f5fa,#161925);--field:light-dark(#f7f8fc,#121521);
+--n:light-dark(#3a36d8,#8f8bff);--nd:light-dark(#2b28b0,#6f6af0);--hero:light-dark(#3a36d8,#1d1b5e);--on:#fff;
 --c1:light-dark(#0f8f84,#3cc9bb);--c2:light-dark(#4fb3a9,#2f9e93);--c3:light-dark(#8fd0c9,#21756d);--c4:light-dark(#0b5b6e,#4aa6c4);--c5:light-dark(#6aa7b8,#2c6f86);
---t1:light-dark(#e5533d,#ff7a63);--t2:light-dark(#f2a08f,#c0513f)}
+--t1:light-dark(#e5533d,#ff7a63);--t2:light-dark(#f2a08f,#c0513f);
+--foot:light-dark(#14161f,#07080d);--card:var(--soft)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1080px;margin:0 auto}
-nav.site{border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
-nav.site .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
-nav.site a{color:var(--mut);text-decoration:none;padding:6px 0}
-nav.site a[aria-current]{color:var(--ink);font-weight:700}
-header.band{padding-bottom:8px}
-h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 8px;font-weight:900;text-wrap:balance}
-.lead{color:var(--mut);margin:0;max-width:62ch}
-.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:end;margin-top:20px}
-.lbl{font-size:14px;color:var(--mut);font-weight:500}
-.big{font-size:clamp(44px,8vw,76px);font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.sub{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.brand b{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+a{color:var(--n)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(28px,5vw,56px) 0}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--n);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.brand b{display:block;font-size:18px;font-weight:900;line-height:1.1}
+.brand small{display:block;font-size:11px;color:var(--mut);line-height:1.2}
+.upd{font-size:12px;color:var(--mut)}
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .wrap{display:flex;gap:6px;padding-bottom:10px;width:max-content;min-width:100%}
+.tabs a{flex:none;text-decoration:none;color:var(--mut);font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg);font-weight:700}
+
+/* hero */
+.hero{background:var(--hero);color:var(--on);padding:22px 0 clamp(28px,5vw,48px)}
+.crumb{font-size:12px;margin:0 0 10px;opacity:.8}
+.crumb a{color:inherit}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.lead{margin:0;max-width:62ch;opacity:.9;font-size:15px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0}
+.chips li{font-size:12px;font-weight:700;padding:4px 10px 4px 26px;border-radius:999px;background:rgba(255,255,255,.14);position:relative}
+.chips li::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-70%) rotate(-45deg)}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:22px;background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 40px -18px rgba(10,8,60,.45)}
+.lbl{font-size:13px;color:var(--mut);font-weight:500}
+.big{font-size:clamp(44px,8vw,72px);font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--n);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.sub{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}
 .sub b{font-variant-numeric:tabular-nums}
-.card{background:var(--card);border-radius:16px;padding:20px}
-.bar{height:56px;border-radius:10px;overflow:hidden;display:flex;background:var(--line)}
+.result .card{background:var(--soft);border-radius:14px;padding:16px}
+.bar{height:44px;border-radius:10px;overflow:hidden;display:flex;background:var(--line)}
 .bar span{height:100%;transition:flex-basis .25s}
-.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px;color:var(--mut)}
-.legend em,.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:10px;color:var(--mut)}
+.legend em,.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
+
+/* panels & form */
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.result .card{background:var(--soft);border:0}
+.scroll{overflow-x:auto}
+.hero .crumb a,.hero .lead a{color:#fff}
+.panel{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);background:var(--bg)}
+.panel+.panel{margin-top:16px}
+.ph{font-size:18px;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.ph::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--n)}
 form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
-input[type=number],select{font:inherit;font-size:16px;height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-input:focus-visible,select:focus-visible{outline:3px solid var(--n);outline-offset:2px}
-.chk{flex-direction:row!important;align-items:center;gap:10px!important;min-height:48px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+input[type=number],input[type=date],input[type=time],select{font:inherit;font-size:16px;font-weight:500;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--n) 40%,var(--line))}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--n) 35%,transparent);border-color:var(--n);outline-offset:0}
+.chk{flex-direction:row!important;align-items:center;gap:10px!important;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-weight:500!important}
 .chk input{width:22px;height:22px;accent-color:var(--n)}
-.fy{border:1px solid var(--line);border-radius:14px;padding:12px 16px 14px;margin:0}
+.fy{border:1px solid var(--line);border-radius:14px;padding:12px 16px 16px;margin:0;background:var(--soft)}
+.fy legend{padding:0 6px;font-weight:700;color:var(--ink)}
 .fyg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.fy input,.fy select{background:var(--bg)}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:13px;color:var(--mut);font-weight:500}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--mut);font-weight:500}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.tot td{font-weight:700;border-bottom:0}
-.ad{border:1px dashed var(--line);border-radius:12px;min-height:100px;display:grid;place-items:center;color:var(--mut);font-size:13px;margin:8px 0}
-h2{font-size:24px;line-height:1.25;margin:0 0 14px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-details{border-bottom:1px solid var(--line);padding:12px 0}
-summary{cursor:pointer;font-weight:700;min-height:28px}
+tr.tot td{font-weight:900;border-bottom:0;font-size:17px;color:var(--n);padding-top:14px}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.ad{border-radius:12px;min-height:250px;display:grid;place-items:center;color:var(--mut);font-size:12px;margin:24px 0;background:var(--soft)}
+.ad::before{content:"広告";}
+
+/* content */
+.alt{background:var(--soft)}
+h2{font-size:clamp(22px,3vw,26px);line-height:1.3;margin:0 0 16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.cols>div{background:var(--bg);border-radius:18px;padding:clamp(18px,3vw,28px)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--n);font-size:22px;line-height:1;font-weight:500}
+details[open] summary::after{content:"−"}
 details p{margin:8px 0 0;color:var(--mut)}
-footer{font-size:13px;color:var(--mut)}
-@media(max-width:760px){.result,.cols{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* related */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.tool{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg);transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--n);transform:translateY(-1px)}
+.tool i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:18px;background:color-mix(in srgb,var(--n) 12%,transparent);color:var(--n);font-family:"Zen Kaku Gothic New",sans-serif}
+.tool b{display:block;font-size:15px;line-height:1.35}
+.tool span{display:block;font-size:12px;color:var(--mut);line-height:1.5}
+
+/* footer */
+footer{background:var(--foot);color:#c9ccd8;font-size:13px;padding:40px 0 96px}
+footer .brand{color:#fff}
+footer .brand small{color:#9aa0b4}
+.fl{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0;padding:0;list-style:none}
+.fl a{color:#fff;text-decoration:none}
+footer p{margin:8px 0;max-width:80ch;line-height:1.7}
+footer .legal a{color:#c9ccd8}
+
+/* dock */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .2s}
+.dock.on{transform:none}
+.dock small{font-size:12px;opacity:.75;display:block;line-height:1.2}
+.dock b{font:900 22px/1.1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+.dock a{margin-left:auto;background:var(--n);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:10px 14px;border-radius:10px;white-space:nowrap}
+@media(max-width:760px){.result,.cols{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:repeat(2,minmax(0,1fr))}.dock{display:flex}.upd{display:none}}
 @media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar span,.dock,.tool{transition:none}}
+/* page */
 @media(prefers-reduced-motion:reduce){.bar span{transition:none}}
 .seg{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .seg legend{width:100%;margin-bottom:6px}
@@ -81,20 +150,26 @@ footer{font-size:13px;color:var(--mut)}
 .seg input:checked+span{background:var(--n);border-color:var(--n);color:#fff}
 .seg input:focus-visible+span{outline:3px solid var(--n);outline-offset:2px}
 body.m .hOnly,body:not(.m) .mOnly{display:none}
-input[type=date]{font:inherit;font-size:16px;height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .warn{color:var(--t1);font-size:14px;margin:10px 0 0;min-height:1em}
 tr.now td{background:light-dark(#ecebff,#22214a);font-weight:700}
 .hb{height:14px;border-radius:4px;background:var(--n)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
-.chip:hover{border-color:var(--n)}.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--n);color:#fff;text-decoration:none;font-weight:700;margin:6px 0}
-.hrow{display:grid;grid-template-columns:3.8em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;margin:3px 0}.hrow a{color:var(--mut)}.htrack{height:12px;background:var(--line);border-radius:4px;overflow:hidden}.htrack span{display:block;height:100%;background:var(--n)}
-h2{margin-top:28px}
-td a,.hrow a{white-space:nowrap}h1{word-break:keep-all;overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
+.chip:hover{border-color:var(--n)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--n);color:#fff;text-decoration:none;font-weight:700;margin:6px 0}
+.hrow{display:grid;grid-template-columns:3.8em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.hrow a{color:var(--mut)}
+.htrack{height:12px;background:var(--line);border-radius:4px;overflow:hidden}
+.htrack span{display:block;height:100%;background:var(--n)}
+td a,.hrow a{white-space:nowrap}
+.tsel select{height:50px;border-radius:12px;background:var(--field)}
+.fy .tsel select{background:var(--bg)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年収1000万円の手取りは月いくら？", "acceptedAnswer": {"@type": "Answer", "text": "ボーナスなし・独身・35歳・大阪府の場合、毎月の手取りは約60.5万円、年間で約726.3万円です（手取り率72.6%）。"}}, {"@type": "Question", "name": "年収1000万円の税金と社会保険料はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "年間で社会保険料が約128.2万円、所得税が約81.9万円、住民税が約63.6万円です。合計で約273.7万円が差し引かれます。"}}, {"@type": "Question", "name": "年収1000万円のふるさと納税の上限は？", "acceptedAnswer": {"@type": "Answer", "text": "独身なら約18.3万円、配偶者を扶養している場合は約17.4万円が目安です（自己負担2,000円を含む）。"}}]}</script>
 </head>
 <body>
-<nav class="site"><div class="wrap">
+<header class="top">
+<div class="wrap topin"><a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a><span class="upd">令和8年（2026年）対応</span></div>
+<nav class="tabs" aria-label="計算機の一覧"><div class="wrap">
   <a href="./">深夜手当・残業代</a>
   <a href="tedori.html">手取り</a>
   <a href="hayami.html" aria-current="page">年収別 早見表</a>
@@ -103,11 +178,14 @@ td a,.hrow a{white-space:nowrap}h1{word-break:keep-all;overflow-wrap:anywhere}
   <a href="yukyu.html">有給日数</a>
   <a href="furusato.html">ふるさと納税</a>
 </div></nav>
-<header class="band"><div class="wrap">
-<p class="lbl" style="margin:0 0 6px"><a href="hayami.html" style="color:inherit">年収別 手取り早見表</a> ＞ 年収1000万円</p>
+</header>
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="./">ホーム</a> › <a href="hayami.html">年収別 手取り早見表</a> › 年収1000万円</p>
+
 <h1>年収1000万円の手取りはいくら？</h1>
 <p class="lead">年収1000万円（ボーナスなし・独身・35歳・大阪府）の手取りは<b>年間約726.3万円</b>、毎月約60.5万円です。2026年度の保険料率と令和8年分の税制で計算しています。</p>
-<div class="result">
+<ul class="chips"><li>2026年度の料率に対応</li><li>登録不要・無料</li><li>毎月・年間の内訳つき</li></ul>
+<div class="result" id="res">
   <div>
     <div class="lbl">毎月の手取り</div>
     <div class="big">605,258円</div>
@@ -119,15 +197,15 @@ td a,.hrow a{white-space:nowrap}h1{word-break:keep-all;overflow-wrap:anywhere}
     <div class="legend"><span><em style="background:var(--n)"></em>手取り</span><span><em style="background:var(--c1)"></em>健康保険</span><span><em style="background:var(--c3)"></em>子ども・子育て支援金</span><span><em style="background:var(--c4)"></em>厚生年金</span><span><em style="background:var(--c2)"></em>雇用保険</span><span><em style="background:var(--t1)"></em>所得税</span><span><em style="background:var(--t2)"></em>住民税</span></div>
   </div>
 </div>
-</div></header>
-<section class="band" style="padding-top:20px"><div class="wrap">
+</div></section>
+<section class="band"><div class="wrap">
 <h2>内訳（毎月・年間）</h2>
 <div class="card" style="padding:8px 16px"><table>
 <thead><tr><th>項目</th><th class="r">毎月</th><th class="r">年間</th></tr></thead>
 <tbody><tr><td>額面</td><td class="r">833,333円</td><td class="r">10,000,000円</td></tr><tr><td><span class="sw" style="background:var(--c1)"></span>健康保険</td><td class="r">−42,208円</td><td class="r">−506,500円</td></tr><tr><td><span class="sw" style="background:var(--c3)"></span>子ども・子育て支援金</td><td class="r">−958円</td><td class="r">−11,500円</td></tr><tr><td><span class="sw" style="background:var(--c4)"></span>厚生年金</td><td class="r">−59,475円</td><td class="r">−713,700円</td></tr><tr><td><span class="sw" style="background:var(--c2)"></span>雇用保険</td><td class="r">−4,167円</td><td class="r">−50,000円</td></tr><tr><td><span class="sw" style="background:var(--t1)"></span>所得税</td><td class="r">−68,242円</td><td class="r">−818,900円</td></tr><tr><td><span class="sw" style="background:var(--t2)"></span>住民税</td><td class="r">−53,025円</td><td class="r">−636,300円</td></tr><tr class="tot"><td>手取り</td><td class="r">605,258円</td><td class="r">7,263,096円</td></tr></tbody></table></div>
 <p>年収1000万円から差し引かれるのは年間約273.7万円。そのうち社会保険料が約128.2万円、所得税と住民税が合わせて約145.5万円です。</p>
 <p><a class="cta" href="tedori.html">自分の条件（賞与・年齢・扶養など）で計算する →</a></p>
-<div class="ad">広告スペース</div>
+<div class="ad"></div>
 <h2>家族構成・年齢で手取りはどう変わる？</h2>
 <div class="card" style="padding:8px 16px"><table class="stack">
 <thead><tr><th>条件</th><th class="r">年間の手取り</th><th class="r">独身35歳との差</th></tr></thead>
@@ -150,19 +228,34 @@ td a,.hrow a{white-space:nowrap}h1{word-break:keep-all;overflow-wrap:anywhere}
 <h2>前後の年収と比べる</h2>
 <div class="chips"><a class="chip" href="nenshu-950.html">年収950万円 → 手取り693.5万円</a><a class="chip" href="hayami.html">すべての年収を見る（早見表）</a></div>
 </div></section>
-<section class="band" style="background:var(--card)"><div class="wrap">
+<section class="band alt"><div class="wrap">
 <h2>よくある質問</h2>
 <details><summary>年収1000万円の手取りは月いくら？</summary><p>ボーナスなし・独身・35歳・大阪府の場合、毎月の手取りは約60.5万円、年間で約726.3万円です（手取り率72.6%）。</p></details>
 <details><summary>年収1000万円の税金と社会保険料はいくら？</summary><p>年間で社会保険料が約128.2万円、所得税が約81.9万円、住民税が約63.6万円です。合計で約273.7万円が差し引かれます。</p></details>
 <details><summary>年収1000万円のふるさと納税の上限は？</summary><p>独身なら約18.3万円、配偶者を扶養している場合は約17.4万円が目安です（自己負担2,000円を含む）。</p></details>
 </div></section>
-<footer class="band"><div class="wrap"><div class="ad">広告スペース</div><p>計算結果は目安です。協会けんぽ（大阪府）の令和8年度保険料率、厚生年金9.15%、雇用保険0.5%、令和8年分の所得税・令和9年度の住民税で計算しています。標準報酬月額の等級は使わず、額面から近似しています。住民税は前年の所得で決まるため、実際の天引き額とは異なる場合があります。</p><p><a href="privacy.html" style="color:inherit">プライバシーポリシー・免責事項</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener" style="color:inherit">お問い合わせ</a></p></div></footer>
+<section class="band"><div class="wrap">
+<div class="ad" style="margin-top:0"></div>
+<h2>ほかの計算機</h2>
+<div class="grid"><a class="tool" href="./"><i>夜</i><span><b>深夜手当・残業代</b><span>出勤・退勤時刻から深夜・残業・休日の割増を計算</span></span></a><a class="tool" href="tedori.html"><i>手</i><span><b>手取り</b><span>月給と賞与から保険料・税金を引いた手取り</span></span></a><a class="tool" href="hayami.html"><i>表</i><span><b>年収別 早見表</b><span>年収200万〜1000万円の手取りを一覧で比較</span></span></a><a class="tool" href="zangyo.html"><i>残</i><span><b>残業代（月間）</b><span>1か月の残業時間から残業代を計算</span></span></a><a class="tool" href="bonus.html"><i>賞</i><span><b>ボーナス手取り</b><span>賞与から引かれる保険料と所得税を計算</span></span></a><a class="tool" href="yukyu.html"><i>有</i><span><b>有給日数</b><span>入社日と週の勤務日数から付与日数を計算</span></span></a><a class="tool" href="furusato.html"><i>ふ</i><span><b>ふるさと納税</b><span>年収と家族構成から控除上限額の目安</span></span></a></div>
+</div></section>
+
+<footer><div class="wrap">
+<a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a>
+<ul class="fl"><li><a href="./">深夜手当・残業代</a></li><li><a href="tedori.html">手取り</a></li><li><a href="hayami.html">年収別 早見表</a></li><li><a href="zangyo.html">残業代（月間）</a></li><li><a href="bonus.html">ボーナス手取り</a></li><li><a href="yukyu.html">有給日数</a></li><li><a href="furusato.html">ふるさと納税</a></li></ul>
+<p>計算結果は目安です。協会けんぽ（大阪府）の令和8年度保険料率、厚生年金9.15%、雇用保険0.5%、令和8年分の所得税・令和9年度の住民税で計算しています。標準報酬月額の等級は使わず、額面から近似しています。住民税は前年の所得で決まるため、実際の天引き額とは異なる場合があります。</p>
+<p class="legal"><a href="privacy.html">プライバシーポリシー・免責事項</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener">お問い合わせ</a></p>
+<p>© 2026 お仕事計算機</p>
+</div></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
 const yen=v=>'¥'+Math.round(v).toLocaleString('ja-JP');
 
 }
+</script>
+<script>
+{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c887b2f69a37428393b9eaaae33c25c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
