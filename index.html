@@ -61,9 +61,11 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 8px;font-weight:9
 button.p{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button.p:hover{border-color:var(--n)}
 form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.tsel{display:flex;align-items:center;gap:6px}.tsel b{font-weight:500}
+.tsel select{font:inherit;font-size:16px;height:48px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1;min-width:0;font-variant-numeric:tabular-nums}
 input[type=number],input[type=time]{font:inherit;font-size:16px;height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-input:focus-visible,button:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--n);outline-offset:2px}
 .chk{flex-direction:row!important;align-items:center;gap:10px!important;min-height:48px}
 .chk input{width:22px;height:22px;accent-color:var(--n)}
 .seg{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -137,10 +139,10 @@ footer{font-size:13px;color:var(--mut)}
   <label class="f mOnly">月給（円）<input type="number" id="sal" min="0" step="1000" inputmode="numeric" value="250000"></label>
   <label class="f mOnly">月平均所定労働時間<input type="number" id="hrs" min="1" step="0.1" inputmode="decimal" value="160"></label>
   <p class="mOnly lbl" style="grid-column:1/-1;margin:0" id="rate"></p>
-  <label class="f">出勤時刻<input type="time" id="st" value="17:00"></label>
-  <label class="f">退勤時刻<input type="time" id="en" value="02:00"></label>
+  <div class="f" role="group" aria-labelledby="stL"><span id="stL">出勤時刻</span><span class="tsel"><select id="stH" aria-label="出勤時刻（時）"></select><b>:</b><select id="stM" aria-label="出勤時刻（分）"></select></span><input type="hidden" id="st" value="17:00" data-def="17:00"></div>
+  <div class="f" role="group" aria-labelledby="enL"><span id="enL">退勤時刻</span><span class="tsel"><select id="enH" aria-label="退勤時刻（時）"></select><b>:</b><select id="enM" aria-label="退勤時刻（分）"></select></span><input type="hidden" id="en" value="02:00" data-def="02:00"></div>
   <label class="f">休憩（分）<input type="number" id="bm" min="0" step="5" inputmode="numeric" value="60"></label>
-  <label class="f">休憩開始<input type="time" id="bs" value="21:00"></label>
+  <div class="f" role="group" aria-labelledby="bsL"><span id="bsL">休憩開始</span><span class="tsel"><select id="bsH" aria-label="休憩開始（時）"></select><b>:</b><select id="bsM" aria-label="休憩開始（分）"></select></span><input type="hidden" id="bs" value="21:00" data-def="21:00"></div>
   <label class="f chk"><input type="checkbox" id="hol"> 法定休日の出勤</label>
 </form>
 <p class="warn" id="warn"></p>
@@ -221,7 +223,7 @@ function calc(){
   const last=seg[seg.length-1];if(last&&last.k===k)last.len++;else seg.push({k,len:1,from:m});
  }
  render(seg,span,st,wage,warn,cnt,worked);
- try{localStorage.setItem('shinya2',JSON.stringify(ids.map(i=>$(i).type==='text'||$(i).type==='number'||$(i).type==='time'?$(i).value:$(i).checked)))}catch(e){}
+ try{localStorage.setItem('shinya2',JSON.stringify(ids.map(i=>$(i).type==='text'||$(i).type==='number'||$(i).type==='hidden'?$(i).value:$(i).checked)))}catch(e){}
 }
 
 function render(seg,span,st,wage,warn,cnt={},worked=0){
@@ -246,8 +248,13 @@ function render(seg,span,st,wage,warn,cnt={},worked=0){
  $('work').textContent=hm(worked);$('night').textContent=hm(night);
 }
 
+const TS=['st','en','bs'],p2=n=>String(n).padStart(2,'0');
+const setT=(i,v)=>{const t=tm(v);const ok=t!=null&&!isNaN(t)&&t>=0&&t<1440;if(!ok)v=$(i).dataset.def;const[h,m]=v.split(':').map(Number);$(i).value=p2(h)+':'+p2(m);$(i+'H').value=p2(h);$(i+'M').value=p2(m)};
+TS.forEach(i=>{$(i+'H').innerHTML=Array.from({length:24},(_,n)=>`<option>${p2(n)}</option>`).join('');$(i+'M').innerHTML=Array.from({length:60},(_,n)=>`<option>${p2(n)}</option>`).join('');
+ const up=()=>{$(i).value=$(i+'H').value+':'+$(i+'M').value};[$(i+'H'),$(i+'M')].forEach(x=>{x.addEventListener('input',up);x.addEventListener('change',()=>{up();calc()})});setT(i,$(i).value)});
 try{const s=JSON.parse(localStorage.getItem('shinya2'));if(Array.isArray(s))ids.forEach((i,n)=>{if(s[n]==null)return;if(typeof s[n]==='boolean'){$(i).checked=s[n];if(i==='mM'&&!s[n])$('mH').checked=true}else $(i).value=s[n]})}catch(e){}
-document.querySelectorAll('button.p').forEach(b=>b.addEventListener('click',()=>{const[a,c,d,e]=b.dataset.p.split(',');$('st').value=a;$('en').value=c;$('bm').value=d;$('bs').value=e;calc()}));
+TS.forEach(i=>setT(i,$(i).value));
+document.querySelectorAll('button.p').forEach(b=>b.addEventListener('click',()=>{const[a,c,d,e]=b.dataset.p.split(',');setT('st',a);setT('en',c);$('bm').value=d;setT('bs',e);calc()}));
 $('f').addEventListener('input',calc);$('f').addEventListener('submit',e=>e.preventDefault());
 calc();
 }
