@@ -18,7 +18,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%233a36d8%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E%C2%A5%3C/text%3E%3C/svg%3E">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"></noscript>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1018);--ink:light-dark(#14161f,#eceef6);--mut:light-dark(#5b6070,#9ba1b4);
@@ -157,14 +160,18 @@ tr.now td{background:light-dark(#ecebff,#22214a);font-weight:700}
 .fy .tsel select{background:var(--bg)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "上限額を超えて寄付するとどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "超えた分は控除されず、自己負担が2,000円より増えます。収入が見込みより減ることもあるため、上限ぎりぎりより少し余裕をもって寄付するのが安心です。"}}, {"@type": "Question", "name": "ワンストップ特例が使えるのは？", "acceptedAnswer": {"@type": "Answer", "text": "確定申告が不要な会社員で、1年間の寄付先が5自治体以内の場合に使えます。医療費控除などで確定申告をする場合は、ふるさと納税も確定申告に含めます。"}}, {"@type": "Question", "name": "2028年度から何が変わる？", "acceptedAnswer": {"@type": "Answer", "text": "令和8年度税制改正で、住民税から差し引かれる特例控除額に193万円の上限が設けられ、2028（令和10）年度以後の住民税から適用されます。2027年以降の寄付で、とても所得の高い人が対象です。"}}, {"@type": "Question", "name": "手取りも計算したい", "acceptedAnswer": {"@type": "Answer", "text": "手取り計算機で、毎月と年間の手取りを計算できます。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oshigoto-keiisan.com/"},{"@type":"ListItem","position":2,"name":"ふるさと納税 上限額・住民税 控除 計算機","item":"https://oshigoto-keiisan.com/furusato.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ふるさと納税 上限額 計算機","description":"年収と家族構成からふるさと納税の控除上限額の目安を計算します。","url":"https://oshigoto-keiisan.com/furusato.html","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"お仕事計算機","url":"https://oshigoto-keiisan.com/"}}</script>
 </head>
 <body>
 <header class="top">
 <div class="wrap topin"><a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a><span class="upd">令和8年（2026年）対応</span></div>
 <nav class="tabs" aria-label="計算機の一覧"><div class="wrap">
   <a href="./">深夜手当・残業代</a>
+  <a href="shinya-hayami.html">深夜手当 早見表</a>
   <a href="tedori.html">手取り</a>
   <a href="hayami.html">年収別 早見表</a>
+  <a href="gekkyu.html">月給別 早見表</a>
   <a href="zangyo.html">残業代（月間）</a>
   <a href="bonus.html">ボーナス手取り</a>
   <a href="yukyu.html">有給日数</a>
@@ -241,12 +248,12 @@ tr.now td{background:light-dark(#ecebff,#22214a);font-weight:700}
 <section class="band"><div class="wrap">
 <div class="ad" style="margin-top:0"></div>
 <h2>ほかの計算機</h2>
-<div class="grid"><a class="tool" href="./"><i>夜</i><span><b>深夜手当・残業代</b><span>出勤・退勤時刻から深夜・残業・休日の割増を計算</span></span></a><a class="tool" href="tedori.html"><i>手</i><span><b>手取り</b><span>月給と賞与から保険料・税金を引いた手取り</span></span></a><a class="tool" href="hayami.html"><i>表</i><span><b>年収別 早見表</b><span>年収200万〜1000万円の手取りを一覧で比較</span></span></a><a class="tool" href="zangyo.html"><i>残</i><span><b>残業代（月間）</b><span>1か月の残業時間から残業代を計算</span></span></a><a class="tool" href="bonus.html"><i>賞</i><span><b>ボーナス手取り</b><span>賞与から引かれる保険料と所得税を計算</span></span></a><a class="tool" href="yukyu.html"><i>有</i><span><b>有給日数</b><span>入社日と週の勤務日数から付与日数を計算</span></span></a></div>
+<div class="grid"><a class="tool" href="./"><i>夜</i><span><b>深夜手当・残業代</b><span>出勤・退勤時刻から深夜・残業・休日の割増を計算</span></span></a><a class="tool" href="shinya-hayami.html"><i>早</i><span><b>深夜手当 早見表</b><span>時給1,000〜2,000円の深夜時給を一覧で確認</span></span></a><a class="tool" href="tedori.html"><i>手</i><span><b>手取り</b><span>月給と賞与から保険料・税金を引いた手取り</span></span></a><a class="tool" href="hayami.html"><i>表</i><span><b>年収別 早見表</b><span>年収200万〜1000万円の手取りを一覧で比較</span></span></a><a class="tool" href="gekkyu.html"><i>月</i><span><b>月給別 早見表</b><span>月給15万〜50万円の手取りと1年目の手取り</span></span></a><a class="tool" href="zangyo.html"><i>残</i><span><b>残業代（月間）</b><span>1か月の残業時間から残業代を計算</span></span></a><a class="tool" href="bonus.html"><i>賞</i><span><b>ボーナス手取り</b><span>賞与から引かれる保険料と所得税を計算</span></span></a><a class="tool" href="yukyu.html"><i>有</i><span><b>有給日数</b><span>入社日と週の勤務日数から付与日数を計算</span></span></a></div>
 </div></section>
 
 <footer><div class="wrap">
 <a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a>
-<ul class="fl"><li><a href="./">深夜手当・残業代</a></li><li><a href="tedori.html">手取り</a></li><li><a href="hayami.html">年収別 早見表</a></li><li><a href="zangyo.html">残業代（月間）</a></li><li><a href="bonus.html">ボーナス手取り</a></li><li><a href="yukyu.html">有給日数</a></li><li><a href="furusato.html">ふるさと納税</a></li></ul>
+<ul class="fl"><li><a href="./">深夜手当・残業代</a></li><li><a href="shinya-hayami.html">深夜手当 早見表</a></li><li><a href="tedori.html">手取り</a></li><li><a href="hayami.html">年収別 早見表</a></li><li><a href="gekkyu.html">月給別 早見表</a></li><li><a href="zangyo.html">残業代（月間）</a></li><li><a href="bonus.html">ボーナス手取り</a></li><li><a href="yukyu.html">有給日数</a></li><li><a href="furusato.html">ふるさと納税</a></li></ul>
 <p>計算結果は目安です。所得税は令和8年分、住民税は令和9年度分の給与所得控除・基礎控除をもとに計算しています。正確な上限額は、源泉徴収票の金額で計算するか、お住まいの市区町村にご確認ください。</p>
 <p class="legal"><a href="privacy.html">プライバシーポリシー・免責事項</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener">お問い合わせ</a></p>
 <p>© 2026 お仕事計算機</p>

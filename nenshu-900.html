@@ -18,7 +18,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%233a36d8%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E%C2%A5%3C/text%3E%3C/svg%3E">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"></noscript>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1018);--ink:light-dark(#14161f,#eceef6);--mut:light-dark(#5b6070,#9ba1b4);
@@ -165,14 +168,17 @@ td a,.hrow a{white-space:nowrap}
 .fy .tsel select{background:var(--bg)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年収900万円の手取りは月いくら？", "acceptedAnswer": {"@type": "Answer", "text": "ボーナスなし・独身・35歳・大阪府の場合、毎月の手取りは約55.1万円、年間で約660.7万円です（手取り率73.4%）。"}}, {"@type": "Question", "name": "年収900万円の税金と社会保険料はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "年間で社会保険料が約122.5万円、所得税が約62.6万円、住民税が約54.2万円です。合計で約239.3万円が差し引かれます。"}}, {"@type": "Question", "name": "年収900万円のふるさと納税の上限は？", "acceptedAnswer": {"@type": "Answer", "text": "独身なら約15.6万円、配偶者を扶養している場合は約14.7万円が目安です（自己負担2,000円を含む）。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oshigoto-keiisan.com/"},{"@type":"ListItem","position":2,"name":"年収別 手取り早見表","item":"https://oshigoto-keiisan.com/hayami.html"},{"@type":"ListItem","position":3,"name":"年収900万円","item":"https://oshigoto-keiisan.com/nenshu-900.html"}]}</script>
 </head>
 <body>
 <header class="top">
 <div class="wrap topin"><a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a><span class="upd">令和8年（2026年）対応</span></div>
 <nav class="tabs" aria-label="計算機の一覧"><div class="wrap">
   <a href="./">深夜手当・残業代</a>
+  <a href="shinya-hayami.html">深夜手当 早見表</a>
   <a href="tedori.html">手取り</a>
   <a href="hayami.html" aria-current="page">年収別 早見表</a>
+  <a href="gekkyu.html">月給別 早見表</a>
   <a href="zangyo.html">残業代（月間）</a>
   <a href="bonus.html">ボーナス手取り</a>
   <a href="yukyu.html">有給日数</a>
@@ -237,12 +243,12 @@ td a,.hrow a{white-space:nowrap}
 <section class="band"><div class="wrap">
 <div class="ad" style="margin-top:0"></div>
 <h2>ほかの計算機</h2>
-<div class="grid"><a class="tool" href="./"><i>夜</i><span><b>深夜手当・残業代</b><span>出勤・退勤時刻から深夜・残業・休日の割増を計算</span></span></a><a class="tool" href="tedori.html"><i>手</i><span><b>手取り</b><span>月給と賞与から保険料・税金を引いた手取り</span></span></a><a class="tool" href="hayami.html"><i>表</i><span><b>年収別 早見表</b><span>年収200万〜1000万円の手取りを一覧で比較</span></span></a><a class="tool" href="zangyo.html"><i>残</i><span><b>残業代（月間）</b><span>1か月の残業時間から残業代を計算</span></span></a><a class="tool" href="bonus.html"><i>賞</i><span><b>ボーナス手取り</b><span>賞与から引かれる保険料と所得税を計算</span></span></a><a class="tool" href="yukyu.html"><i>有</i><span><b>有給日数</b><span>入社日と週の勤務日数から付与日数を計算</span></span></a><a class="tool" href="furusato.html"><i>ふ</i><span><b>ふるさと納税</b><span>年収と家族構成から控除上限額の目安</span></span></a></div>
+<div class="grid"><a class="tool" href="./"><i>夜</i><span><b>深夜手当・残業代</b><span>出勤・退勤時刻から深夜・残業・休日の割増を計算</span></span></a><a class="tool" href="shinya-hayami.html"><i>早</i><span><b>深夜手当 早見表</b><span>時給1,000〜2,000円の深夜時給を一覧で確認</span></span></a><a class="tool" href="tedori.html"><i>手</i><span><b>手取り</b><span>月給と賞与から保険料・税金を引いた手取り</span></span></a><a class="tool" href="hayami.html"><i>表</i><span><b>年収別 早見表</b><span>年収200万〜1000万円の手取りを一覧で比較</span></span></a><a class="tool" href="gekkyu.html"><i>月</i><span><b>月給別 早見表</b><span>月給15万〜50万円の手取りと1年目の手取り</span></span></a><a class="tool" href="zangyo.html"><i>残</i><span><b>残業代（月間）</b><span>1か月の残業時間から残業代を計算</span></span></a><a class="tool" href="bonus.html"><i>賞</i><span><b>ボーナス手取り</b><span>賞与から引かれる保険料と所得税を計算</span></span></a><a class="tool" href="yukyu.html"><i>有</i><span><b>有給日数</b><span>入社日と週の勤務日数から付与日数を計算</span></span></a><a class="tool" href="furusato.html"><i>ふ</i><span><b>ふるさと納税</b><span>年収と家族構成から控除上限額の目安</span></span></a></div>
 </div></section>
 
 <footer><div class="wrap">
 <a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a>
-<ul class="fl"><li><a href="./">深夜手当・残業代</a></li><li><a href="tedori.html">手取り</a></li><li><a href="hayami.html">年収別 早見表</a></li><li><a href="zangyo.html">残業代（月間）</a></li><li><a href="bonus.html">ボーナス手取り</a></li><li><a href="yukyu.html">有給日数</a></li><li><a href="furusato.html">ふるさと納税</a></li></ul>
+<ul class="fl"><li><a href="./">深夜手当・残業代</a></li><li><a href="shinya-hayami.html">深夜手当 早見表</a></li><li><a href="tedori.html">手取り</a></li><li><a href="hayami.html">年収別 早見表</a></li><li><a href="gekkyu.html">月給別 早見表</a></li><li><a href="zangyo.html">残業代（月間）</a></li><li><a href="bonus.html">ボーナス手取り</a></li><li><a href="yukyu.html">有給日数</a></li><li><a href="furusato.html">ふるさと納税</a></li></ul>
 <p>計算結果は目安です。協会けんぽ（大阪府）の令和8年度保険料率、厚生年金9.15%、雇用保険0.5%、令和8年分の所得税・令和9年度の住民税で計算しています。標準報酬月額の等級は使わず、額面から近似しています。住民税は前年の所得で決まるため、実際の天引き額とは異なる場合があります。</p>
 <p class="legal"><a href="privacy.html">プライバシーポリシー・免責事項</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener">お問い合わせ</a></p>
 <p>© 2026 お仕事計算機</p>
