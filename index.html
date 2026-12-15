@@ -19,9 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap"></noscript>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1018);--ink:light-dark(#14161f,#eceef6);--mut:light-dark(#5b6070,#9ba1b4);
@@ -33,8 +33,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big,.brand b{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.brand b{font-family:"Zen Kaku Gothic New",system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
 a{color:var(--n)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(28px,5vw,56px) 0}
@@ -45,7 +45,7 @@ a{color:var(--n)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .mark{width:32px;height:32px;border-radius:9px;background:var(--n);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
 .brand b{display:block;font-size:18px;font-weight:900;line-height:1.1}
-.brand small{display:block;font-size:11px;color:var(--mut);line-height:1.2}
+.brand small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
 .upd{font-size:12px;color:var(--mut)}
 .tabs{overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -56,12 +56,12 @@ a{color:var(--n)}
 
 /* hero */
 .hero{background:var(--hero);color:var(--on);padding:22px 0 clamp(28px,5vw,48px)}
-.crumb{font-size:12px;margin:0 0 10px;opacity:.8}
+.crumb{font-size:13px;margin:0 0 10px;opacity:.8}
 .crumb a{color:inherit}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 10px;font-weight:900;text-wrap:balance}
 .lead{margin:0;max-width:62ch;opacity:.9;font-size:15px}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0}
-.chips li{font-size:12px;font-weight:700;padding:4px 10px 4px 26px;border-radius:999px;background:rgba(255,255,255,.14);position:relative}
+.chips li{font-size:13px;font-weight:700;padding:4px 10px 4px 26px;border-radius:999px;background:rgba(255,255,255,.14);position:relative}
 .chips li::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-70%) rotate(-45deg)}
 .result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:22px;background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 40px -18px rgba(10,8,60,.45)}
 .lbl{font-size:13px;color:var(--mut);font-weight:500}
@@ -72,7 +72,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 10px;font-weight:9
 .bar{height:44px;border-radius:10px;overflow:hidden;display:flex;background:var(--line)}
 .bar span{height:100%;transition:flex-basis .25s}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:8px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:10px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px;color:var(--mut)}
 .legend em,.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
 
 /* panels & form */
@@ -172,6 +172,21 @@ tfoot td{font-weight:700;border-bottom:0}
 @media(prefers-reduced-motion:reduce){.tl span{transition:none}}
 .tsel select{height:50px;border-radius:12px;background:var(--field)}
 .fy .tsel select{background:var(--bg)}
+
+/* 2026-12 fixes */
+.ad:empty{display:none}
+.tool:hover{transform:none}
+@media(hover:hover) and (pointer:fine){.tool:hover{transform:translateY(-1px)}}
+button,.tabs a,.tool,.seg span,.presets .p{transition:transform .12s cubic-bezier(.23,1,.32,1),border-color .15s,background-color .15s}
+button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{transform:scale(.97)}
+@media(min-width:1121px){.tabs .wrap{min-width:0;width:auto}}
+@media(prefers-reduced-motion:reduce){button,.tabs a,.tool,.seg span,.presets .p{transition:none}}
+
+.calc{display:grid;gap:20px}
+.calc .result{margin-top:0;border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(10,8,60,.35)}
+.exn{grid-column:1/-1;margin:0;font-size:13px;line-height:1.6;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 12px}
+.exn[hidden]{display:none}
+@media(min-width:980px){.calc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}.calc .result{position:sticky;top:120px;grid-template-columns:minmax(0,1fr)}.calc form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アルバイト・パートも深夜手当はもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "はい。雇用形態に関係なく、22時〜翌5時に働いた分には25%以上の割増が必要です。"}}, {"@type": "Question", "name": "休憩時間はどう扱われる？", "acceptedAnswer": {"@type": "Answer", "text": "休憩中は労働時間に含まれないため、割増も付きません。この計算機では休憩開始時刻から指定した分数を差し引きます。"}}, {"@type": "Question", "name": "管理職でも深夜手当は出る？", "acceptedAnswer": {"@type": "Answer", "text": "労基法上の管理監督者は時間外・休日の割増の対象外ですが、深夜割増は対象になります。"}}, {"@type": "Question", "name": "月給制の場合はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "月給（通勤手当・家族手当・住宅手当などを除く）を月平均所定労働時間で割って1時間あたりの賃金を出します。月平均所定労働時間は「（365日 − 年間休日）× 1日の所定労働時間 ÷ 12」で求められます。所定時間内の深夜労働は月給に含まれない25%分、残業と法定休日はそれぞれ125%・135%（深夜が重なると150%・160%）が上乗せされます。1日の所定労働時間は8時間として計算しています。"}}, {"@type": "Question", "name": "週40時間を超えた分は？", "acceptedAnswer": {"@type": "Answer", "text": "週40時間超も時間外労働ですが、この計算機は1日単位の計算のため含めていません。月60時間超の50%も別途ご確認ください。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"深夜手当・残業代 計算機","description":"時給・月給と勤務時間から深夜割増・時間外・法定休日の割増賃金を計算します。","url":"https://oshigoto-keiisan.com/","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"お仕事計算機","url":"https://oshigoto-keiisan.com/"}}</script>
@@ -199,22 +214,10 @@ tfoot td{font-weight:700;border-bottom:0}
 <h1>深夜手当・残業代 計算機</h1>
 <p class="lead">時給・月給と出勤・退勤時刻を入れるだけ。深夜割増（22時〜翌5時）、1日8時間を超える残業、法定休日の割増をまとめて計算します。</p>
 <ul class="chips"><li>法定の割増率で計算</li><li>登録不要・無料</li><li>入力内容は送信されません</li></ul>
-
-<div class="result" id="res">
-  <div>
-    <div class="lbl" id="lblTotal">この日の支給額（目安）</div>
-    <div class="big" id="total">¥0</div>
-    <div class="sub"><span><span id="lblExtra">うち割増分</span> <b id="extra">¥0</b></span><span>実働 <b id="work">0:00</b></span><span>深夜 <b id="night">0:00</b></span></div>
-  </div>
-  <div class="card">
-    <div class="tl" id="tl" aria-label="勤務時間の内訳"></div>
-    <div class="ticks" id="ticks"></div>
-    <div class="legend" id="legend"></div>
-  </div>
-</div>
 </div></section>
 
 <section class="band"><div class="wrap">
+<div class="calc">
 <div class="panel"><h2 class="ph">条件を入力</h2>
 <div class="presets">
   <button class="p" data-p="09:00,18:00,60,12:00">日勤 9:00–18:00</button>
@@ -238,6 +241,21 @@ tfoot td{font-weight:700;border-bottom:0}
   <label class="f chk"><input type="checkbox" id="hol"> 法定休日の出勤</label>
 </form>
 <p class="warn" id="warn"></p>
+</div>
+<div class="result" id="res">
+<p class="exn" id="exn" hidden>入力例の条件で計算しています。自分の数字を入れると、すぐに計算し直します。</p>
+
+  <div>
+    <div class="lbl" id="lblTotal">この日の支給額（目安）</div>
+    <div class="big" aria-live="polite" aria-atomic="true" id="total">¥0</div>
+    <div class="sub"><span><span id="lblExtra">うち割増分</span> <b id="extra">¥0</b></span><span>実働 <b id="work">0:00</b></span><span>深夜 <b id="night">0:00</b></span></div>
+  </div>
+  <div class="card">
+    <div class="tl" id="tl" aria-label="勤務時間の内訳"></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
 </div>
 
 <div class="card" style="margin-top:12px;padding:8px 16px">
@@ -285,7 +303,7 @@ tfoot td{font-weight:700;border-bottom:0}
 <a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a>
 <ul class="fl"><li><a href="./">深夜手当・残業代</a></li><li><a href="shinya-hayami.html">深夜手当 早見表</a></li><li><a href="tedori.html">手取り</a></li><li><a href="hayami.html">年収別 早見表</a></li><li><a href="gekkyu.html">月給別 早見表</a></li><li><a href="zangyo.html">残業代（月間）</a></li><li><a href="bonus.html">ボーナス手取り</a></li><li><a href="yukyu.html">有給日数</a></li><li><a href="furusato.html">ふるさと納税</a></li></ul>
 <p>計算結果は目安です。実際の支給額は就業規則・端数処理・各種手当によって異なります。</p>
-<p class="legal"><a href="privacy.html">プライバシーポリシー・免責事項</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener">お問い合わせ</a></p>
+<p class="legal"><a href="keisan.html">計算方法と出典</a>｜<a href="privacy.html">プライバシーポリシー・免責事項</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener">お問い合わせ</a></p>
 <p>© 2026 お仕事計算機</p>
 </div></footer>
 <div class="dock" id="dock"><span><small id="dockl"></small><b id="dockv"></b></span><a href="#res">結果を見る</a></div>
@@ -366,7 +384,19 @@ calc();
 {const res=document.getElementById('res'),big=res.querySelector('.big'),lbl=res.querySelector('.lbl'),v=document.getElementById('dockv'),l=document.getElementById('dockl'),d=document.getElementById('dock');
 const sync=()=>{v.textContent=big.textContent;l.textContent=lbl?lbl.textContent:''};sync();
 const mo=new MutationObserver(sync);mo.observe(res,{childList:true,characterData:true,subtree:true});
-const io=new IntersectionObserver(([e])=>d.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));io.observe(res);}
+const io=new IntersectionObserver(([e])=>d.classList.toggle('on',!e.isIntersecting));io.observe(res);}
+</script>
+<script>
+{const x=document.getElementById('exn'),p=document.querySelector('.panel'),k='edited:'+location.pathname;
+let ed=false;try{ed=!!localStorage.getItem(k)}catch(e){}
+if(x&&p&&!ed){x.hidden=false;const h=()=>{x.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}};
+p.addEventListener('input',h,{once:true});p.addEventListener('change',h,{once:true});p.addEventListener('click',e=>{if(e.target.closest('button'))h()})}}
+{const d=document.getElementById('dock');if(d){let w=null;
+const fit=()=>{const a=document.querySelector('ins.adsbygoogle[data-anchor-status]');
+if(a&&!w){w=new MutationObserver(fit);w.observe(a,{attributes:true})}
+const r=a&&a.getAttribute('data-anchor-status')!=='dismissed'?a.getBoundingClientRect():null;
+d.style.bottom=r&&r.height>0&&r.bottom>=innerHeight-4?(r.height+12)+'px':''};
+new MutationObserver(fit).observe(document.body,{childList:true});addEventListener('resize',fit);}}
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c887b2f69a37428393b9eaaae33c25c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

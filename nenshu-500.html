@@ -19,9 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap"></noscript>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1018);--ink:light-dark(#14161f,#eceef6);--mut:light-dark(#5b6070,#9ba1b4);
@@ -33,8 +33,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big,.brand b{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.brand b{font-family:"Zen Kaku Gothic New",system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
 a{color:var(--n)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(28px,5vw,56px) 0}
@@ -45,7 +45,7 @@ a{color:var(--n)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .mark{width:32px;height:32px;border-radius:9px;background:var(--n);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
 .brand b{display:block;font-size:18px;font-weight:900;line-height:1.1}
-.brand small{display:block;font-size:11px;color:var(--mut);line-height:1.2}
+.brand small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
 .upd{font-size:12px;color:var(--mut)}
 .tabs{overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -56,12 +56,12 @@ a{color:var(--n)}
 
 /* hero */
 .hero{background:var(--hero);color:var(--on);padding:22px 0 clamp(28px,5vw,48px)}
-.crumb{font-size:12px;margin:0 0 10px;opacity:.8}
+.crumb{font-size:13px;margin:0 0 10px;opacity:.8}
 .crumb a{color:inherit}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 10px;font-weight:900;text-wrap:balance}
 .lead{margin:0;max-width:62ch;opacity:.9;font-size:15px}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0}
-.chips li{font-size:12px;font-weight:700;padding:4px 10px 4px 26px;border-radius:999px;background:rgba(255,255,255,.14);position:relative}
+.chips li{font-size:13px;font-weight:700;padding:4px 10px 4px 26px;border-radius:999px;background:rgba(255,255,255,.14);position:relative}
 .chips li::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-70%) rotate(-45deg)}
 .result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:22px;background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 40px -18px rgba(10,8,60,.45)}
 .lbl{font-size:13px;color:var(--mut);font-weight:500}
@@ -72,7 +72,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 10px;font-weight:9
 .bar{height:44px;border-radius:10px;overflow:hidden;display:flex;background:var(--line)}
 .bar span{height:100%;transition:flex-basis .25s}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:8px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:10px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px;color:var(--mut)}
 .legend em,.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
 
 /* panels & form */
@@ -166,6 +166,15 @@ tr.now td{background:light-dark(#ecebff,#22214a);font-weight:700}
 td a,.hrow a{white-space:nowrap}
 .tsel select{height:50px;border-radius:12px;background:var(--field)}
 .fy .tsel select{background:var(--bg)}
+
+/* 2026-12 fixes */
+.ad:empty{display:none}
+.tool:hover{transform:none}
+@media(hover:hover) and (pointer:fine){.tool:hover{transform:translateY(-1px)}}
+button,.tabs a,.tool,.seg span,.presets .p{transition:transform .12s cubic-bezier(.23,1,.32,1),border-color .15s,background-color .15s}
+button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{transform:scale(.97)}
+@media(min-width:1121px){.tabs .wrap{min-width:0;width:auto}}
+@media(prefers-reduced-motion:reduce){button,.tabs a,.tool,.seg span,.presets .p{transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年収500万円の手取りは月いくら？", "acceptedAnswer": {"@type": "Answer", "text": "ボーナスなし・独身・35歳・大阪府の場合、毎月の手取りは約32.5万円、年間で約389.9万円です（手取り率78.0%）。"}}, {"@type": "Question", "name": "年収500万円の税金と社会保険料はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "年間で社会保険料が約74.2万円、所得税が約11.9万円、住民税が約24.1万円です。合計で約110.1万円が差し引かれます。"}}, {"@type": "Question", "name": "年収500万円のふるさと納税の上限は？", "acceptedAnswer": {"@type": "Answer", "text": "独身なら約6.1万円、配偶者を扶養している場合は約5万円が目安です（自己負担2,000円を含む）。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oshigoto-keiisan.com/"},{"@type":"ListItem","position":2,"name":"年収別 手取り早見表","item":"https://oshigoto-keiisan.com/hayami.html"},{"@type":"ListItem","position":3,"name":"年収500万円","item":"https://oshigoto-keiisan.com/nenshu-500.html"}]}</script>
@@ -213,6 +222,10 @@ td a,.hrow a{white-space:nowrap}
 <p>年収500万円から差し引かれるのは年間約110.1万円。そのうち社会保険料が約74.2万円、所得税と住民税が合わせて約36万円です。</p>
 <p><a class="cta" href="tedori.html">自分の条件（賞与・年齢・扶養など）で計算する →</a></p>
 <div class="ad"></div>
+<h2>年収500万円の税金のしくみ</h2>
+<p>年収500万円（ボーナスなし・独身・35歳・大阪府）の場合、まず給与所得控除が144万円差し引かれ、給与所得は356万円になります。ここから社会保険料74.2万円と所得税の基礎控除68万円を引いた<strong>課税所得は約213.8万円</strong>。所得税の税率は10%の区分で、所得税は年118,700円です。住民税は基礎控除が43万円と小さいぶん課税所得が約238.8万円と大きく、税率約10%に均等割を足して年241,300円かかります。</p>
+<p>年収が10万円上がると、手取りは年約72,100円増えます（増えた分の72%）。残りのうち社会保険料が約14,800円、所得税が約6,600円、住民税が約6,500円です。</p>
+<p>iDeCoに月2万円（年24万円）積み立てると、掛金は全額が所得控除になり、所得税と住民税があわせて年約45,900円軽くなります。掛金の約19%が戻ってくる計算です。</p>
 <h2>家族構成・年齢で手取りはどう変わる？</h2>
 <div class="card" style="padding:8px 16px"><table class="stack">
 <thead><tr><th>条件</th><th class="r">年間の手取り</th><th class="r">独身35歳との差</th></tr></thead>
@@ -251,7 +264,7 @@ td a,.hrow a{white-space:nowrap}
 <a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a>
 <ul class="fl"><li><a href="./">深夜手当・残業代</a></li><li><a href="shinya-hayami.html">深夜手当 早見表</a></li><li><a href="tedori.html">手取り</a></li><li><a href="hayami.html">年収別 早見表</a></li><li><a href="gekkyu.html">月給別 早見表</a></li><li><a href="zangyo.html">残業代（月間）</a></li><li><a href="bonus.html">ボーナス手取り</a></li><li><a href="yukyu.html">有給日数</a></li><li><a href="furusato.html">ふるさと納税</a></li></ul>
 <p>計算結果は目安です。協会けんぽ（大阪府）の令和8年度保険料率、厚生年金9.15%、雇用保険0.5%、令和8年分の所得税・令和9年度の住民税で計算しています。標準報酬月額の等級は使わず、額面から近似しています。住民税は前年の所得で決まるため、実際の天引き額とは異なる場合があります。</p>
-<p class="legal"><a href="privacy.html">プライバシーポリシー・免責事項</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener">お問い合わせ</a></p>
+<p class="legal"><a href="keisan.html">計算方法と出典</a>｜<a href="privacy.html">プライバシーポリシー・免責事項</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener">お問い合わせ</a></p>
 <p>© 2026 お仕事計算機</p>
 </div></footer>
 <script>

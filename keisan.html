@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>計算方法と出典｜お仕事計算機</title>
+<meta name="description" content="お仕事計算機の各計算機が使っている保険料率・税率・法令と、その出典の一覧です。2026年度の料率と令和8年分の税制にもとづいて計算しています。">
+<link rel="canonical" href="https://oshigoto-keiisan.com/keisan.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%233a36d8%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap"></noscript>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1018);--ink:light-dark(#14161f,#eceef6);--mut:light-dark(#5b6070,#9ba1b4);
+--line:light-dark(#e4e6ee,#262a3a);--soft:light-dark(#f4f5fa,#161925);--field:light-dark(#f7f8fc,#121521);
+--n:light-dark(#3a36d8,#8f8bff);--nd:light-dark(#2b28b0,#6f6af0);--hero:light-dark(#3a36d8,#1d1b5e);--on:#fff;
+--c1:light-dark(#0f8f84,#3cc9bb);--c2:light-dark(#4fb3a9,#2f9e93);--c3:light-dark(#8fd0c9,#21756d);--c4:light-dark(#0b5b6e,#4aa6c4);--c5:light-dark(#6aa7b8,#2c6f86);
+--t1:light-dark(#e5533d,#ff7a63);--t2:light-dark(#f2a08f,#c0513f);
+--foot:light-dark(#14161f,#07080d);--card:var(--soft)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.brand b{font-family:"Zen Kaku Gothic New",system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+a{color:var(--n)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(28px,5vw,56px) 0}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--n);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.brand b{display:block;font-size:18px;font-weight:900;line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.upd{font-size:12px;color:var(--mut)}
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .wrap{display:flex;gap:6px;padding-bottom:10px;width:max-content;min-width:100%}
+.tabs a{flex:none;text-decoration:none;color:var(--mut);font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg);font-weight:700}
+
+/* hero */
+.hero{background:var(--hero);color:var(--on);padding:22px 0 clamp(28px,5vw,48px)}
+.crumb{font-size:13px;margin:0 0 10px;opacity:.8}
+.crumb a{color:inherit}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.lead{margin:0;max-width:62ch;opacity:.9;font-size:15px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0}
+.chips li{font-size:13px;font-weight:700;padding:4px 10px 4px 26px;border-radius:999px;background:rgba(255,255,255,.14);position:relative}
+.chips li::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-70%) rotate(-45deg)}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:22px;background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 40px -18px rgba(10,8,60,.45)}
+.lbl{font-size:13px;color:var(--mut);font-weight:500}
+.big{font-size:clamp(44px,8vw,72px);font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--n);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.sub{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}
+.sub b{font-variant-numeric:tabular-nums}
+.result .card{background:var(--soft);border-radius:14px;padding:16px}
+.bar{height:44px;border-radius:10px;overflow:hidden;display:flex;background:var(--line)}
+.bar span{height:100%;transition:flex-basis .25s}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px;color:var(--mut)}
+.legend em,.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
+
+/* panels & form */
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.result .card{background:var(--soft);border:0}
+.scroll{overflow-x:auto}
+.hero .crumb a,.hero .lead a{color:#fff}
+.panel{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);background:var(--bg)}
+.panel+.panel{margin-top:16px}
+.ph{font-size:18px;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.ph::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--n)}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+input[type=number],input[type=date],input[type=time],select{font:inherit;font-size:16px;font-weight:500;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--n) 40%,var(--line))}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--n) 35%,transparent);border-color:var(--n);outline-offset:0}
+.chk{flex-direction:row!important;align-items:center;gap:10px!important;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-weight:500!important}
+.chk input{width:22px;height:22px;accent-color:var(--n)}
+.fy{border:1px solid var(--line);border-radius:14px;padding:12px 16px 16px;margin:0;background:var(--soft)}
+.fy legend{padding:0 6px;font-weight:700;color:var(--ink)}
+.fyg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.fy input,.fy select{background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--mut);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:900;border-bottom:0;font-size:17px;color:var(--n);padding-top:14px}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.ad{border-radius:12px;min-height:250px;display:grid;place-items:center;color:var(--mut);font-size:12px;margin:24px 0;background:var(--soft)}
+.ad::before{content:"広告";}
+
+/* content */
+.alt{background:var(--soft)}
+h2{font-size:clamp(22px,3vw,26px);line-height:1.3;margin:0 0 16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.cols>div{background:var(--bg);border-radius:18px;padding:clamp(18px,3vw,28px)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--n);font-size:22px;line-height:1;font-weight:500}
+details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;color:var(--mut)}
+
+/* related */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.tool{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg);transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--n);transform:translateY(-1px)}
+.tool i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:18px;background:color-mix(in srgb,var(--n) 12%,transparent);color:var(--n);font-family:"Zen Kaku Gothic New",sans-serif}
+.tool b{display:block;font-size:15px;line-height:1.35}
+.tool span{display:block;font-size:12px;color:var(--mut);line-height:1.5}
+
+/* footer */
+footer{background:var(--foot);color:#c9ccd8;font-size:13px;padding:40px 0 96px}
+footer .brand{color:#fff}
+footer .brand small{color:#9aa0b4}
+.fl{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0;padding:0;list-style:none}
+.fl a{color:#fff;text-decoration:none}
+footer p{margin:8px 0;max-width:80ch;line-height:1.7}
+footer .legal a{color:#c9ccd8}
+
+/* dock */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .2s}
+.dock.on{transform:none}
+.dock small{font-size:12px;opacity:.75;display:block;line-height:1.2}
+.dock b{font:900 22px/1.1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+.dock a{margin-left:auto;background:var(--n);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:10px 14px;border-radius:10px;white-space:nowrap}
+@media(max-width:760px){.result,.cols{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:repeat(2,minmax(0,1fr))}.dock{display:flex}.upd{display:none}}
+@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar span,.dock,.tool{transition:none}}
+/* page */
+section:first-of-type h2{border-top:0;padding-top:0;margin-top:8px}
+p,li{margin:0 0 10px}
+ul{padding-left:1.3em;margin:0 0 10px}
+.box{background:var(--card);border-radius:12px;padding:14px 18px;margin:12px 0}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+dt{color:var(--mut);font-size:14px}
+dd{margin:0}
+.date{color:var(--mut);font-size:14px;margin-top:40px}
+footer a{color:inherit}
+.tsel select{height:50px;border-radius:12px;background:var(--field)}
+.fy .tsel select{background:var(--bg)}
+
+/* 2026-12 fixes */
+.ad:empty{display:none}
+.tool:hover{transform:none}
+@media(hover:hover) and (pointer:fine){.tool:hover{transform:translateY(-1px)}}
+button,.tabs a,.tool,.seg span,.presets .p{transition:transform .12s cubic-bezier(.23,1,.32,1),border-color .15s,background-color .15s}
+button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{transform:scale(.97)}
+@media(min-width:1121px){.tabs .wrap{min-width:0;width:auto}}
+@media(prefers-reduced-motion:reduce){button,.tabs a,.tool,.seg span,.presets .p{transition:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oshigoto-keiisan.com/"},{"@type":"ListItem","position":2,"name":"計算方法と出典","item":"https://oshigoto-keiisan.com/keisan.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8902279513273485" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="top">
+<div class="wrap topin"><a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a><span class="upd">令和8年（2026年）対応</span></div>
+<nav class="tabs" aria-label="計算機の一覧"><div class="wrap">
+  <a href="./">深夜手当・残業代</a>
+  <a href="shinya-hayami.html">深夜手当 早見表</a>
+  <a href="tedori.html">手取り</a>
+  <a href="hayami.html">年収別 早見表</a>
+  <a href="gekkyu.html">月給別 早見表</a>
+  <a href="zangyo.html">残業代（月間）</a>
+  <a href="bonus.html">ボーナス手取り</a>
+  <a href="yukyu.html">有給日数</a>
+  <a href="furusato.html">ふるさと納税</a>
+</div></nav>
+</header>
+
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="./">ホーム</a> › 計算方法と出典</p>
+
+<h1>計算方法と出典</h1>
+<p class="lead">お仕事計算機の計算機が、どの料率・税率・法令をもとに計算しているかをまとめました。数字を確かめたいときや、給与明細と結果が違うときの参考にしてください。</p>
+</div></section>
+
+<main class="band"><div class="wrap">
+<section>
+<h2>前提としている働き方</h2>
+<p>手取り・ボーナス・早見表の計算機は、<strong>協会けんぽ（全国健康保険協会）に加入している会社員</strong>を前提にしています。健康保険組合や共済組合に加入している場合は、健康保険料率が異なります。</p>
+<p>年収別・月給別の早見表は、特にことわりがない限り「独身・35歳・大阪府・ボーナスなし」の条件で計算しています。条件を変えたい場合は<a href="tedori.html">手取り計算機</a>をお使いください。</p>
+</section>
+
+<section>
+<h2>社会保険料</h2>
+<ul>
+<li><strong>健康保険：</strong>協会けんぽの令和8年度・都道府県単位保険料率の半分（本人負担分）。</li>
+<li><strong>介護保険：</strong>40〜64歳のみ。料率1.62%の半分。</li>
+<li><strong>子ども・子育て支援金：</strong>2026年4月分からの支援金率0.23%の半分。</li>
+<li><strong>厚生年金：</strong>18.3%の半分（9.15%）。</li>
+<li><strong>雇用保険：</strong>令和8年度の一般の事業の本人負担0.5%。</li>
+</ul>
+<p>実際の保険料は「標準報酬月額」の等級表で決まりますが、この計算機では総支給額をそのまま使って近似しています。そのため、給与明細と数十円〜数百円ずれることがあります。標準報酬月額の上下限（健康保険5.8万〜139万円、厚生年金8.8万〜65万円）は反映しています。</p>
+</section>
+
+<section>
+<h2>所得税・住民税</h2>
+<ul>
+<li><strong>給与所得控除・基礎控除：</strong>令和8年分の所得税の金額を使っています。</li>
+<li><strong>所得税：</strong>課税所得に5〜45%の累進税率をかけ、復興特別所得税（2.1%）を加えています。</li>
+<li><strong>住民税：</strong>所得割10%と均等割など5,000円で計算しています。社会人1年目は前年の所得がないものとして0円にしています。</li>
+<li><strong>ボーナスの所得税：</strong>国税庁の「賞与に対する源泉徴収税額の算出率の表」（甲欄）で計算しています。</li>
+</ul>
+<p>毎月の給与から天引きされる所得税は「源泉徴収税額表」による概算で、年末調整で精算されます。この計算機の所得税は、年間の税額を12で割った金額です。</p>
+</section>
+
+<section>
+<h2>深夜手当・残業代</h2>
+<p>労働基準法第37条と割増賃金令で決められた最低限の割増率で計算しています。深夜（22時〜翌5時）25%、時間外（1日8時間超）25%、時間外が月60時間を超えた分50%、法定休日35%で、時間帯が重なる場合は足し算します。会社の規定でこれより高い率が決まっている場合は、そちらが優先されます。</p>
+<p>月給制の1時間あたりの賃金は「月給 ÷ 月平均所定労働時間」で、月平均所定労働時間は「（365日 − 年間休日）× 1日の所定労働時間 ÷ 12」で求めます。</p>
+</section>
+
+<section>
+<h2>有給休暇の日数</h2>
+<p>労働基準法第39条で決められた付与日数（週5日以上・週30時間以上はフルタイムの日数、それより少ない場合は比例付与の日数）を表示しています。出勤率8割以上を前提にしています。</p>
+</section>
+
+<section>
+<h2>ふるさと納税の上限額</h2>
+<p>総務省が示している計算式「住民税所得割額 × 20% ÷（90% − 所得税率 × 1.021）+ 2,000円」で計算しています。住宅ローン控除・医療費控除などがある場合や、給与以外の収入がある場合は上限額が変わります。</p>
+</section>
+
+<section>
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/premium_prefectures/r08/index.html" rel="noopener">協会けんぽ「令和8年度保険料額表（都道府県毎）」</a></li>
+<li><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html" rel="noopener">日本年金機構「厚生年金保険料額表」</a></li>
+<li><a href="https://www.mhlw.go.jp/content/001692566.pdf" rel="noopener">厚生労働省「令和8年度の雇用保険料率」（PDF）</a></li>
+<li><a href="https://www.cfa.go.jp/policies/kodomokosodateshienkinseido" rel="noopener">こども家庭庁「子ども・子育て支援金制度について」</a></li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm" rel="noopener">国税庁「No.1410 給与所得控除」</a></li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm" rel="noopener">国税庁「No.1199 基礎控除」</a></li>
+<li><a href="https://laws.e-gov.go.jp/law/322AC0000000049" rel="noopener">e-Gov法令検索「労働基準法」（第37条・第39条）</a></li>
+<li><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html" rel="noopener">総務省「ふるさと納税のしくみ｜税金の控除について」</a></li>
+</ul>
+</section>
+
+<section>
+<h2>更新と誤りのご連絡</h2>
+<p>保険料率や税制が変わったときは、計算機と早見表をあわせて更新します。計算結果の誤りに気づいた場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener">お問い合わせフォーム</a>からお知らせください。</p>
+<p>計算結果は目安です。正確な金額は、勤務先・税務署・お住まいの市区町村などにご確認ください。詳しくは<a href="privacy.html">プライバシーポリシー・免責事項</a>をご覧ください。</p>
+<p class="lbl">最終更新：2026年12月15日</p>
+</section>
+</div></main>
+
+<section class="band"><div class="wrap">
+<h2>計算機の一覧</h2>
+<div class="grid"><a class="tool" href="./"><i>夜</i><span><b>深夜手当・残業代</b><span>出勤・退勤時刻から深夜・残業・休日の割増を計算</span></span></a><a class="tool" href="shinya-hayami.html"><i>早</i><span><b>深夜手当 早見表</b><span>時給1,000〜2,000円の深夜時給を一覧で確認</span></span></a><a class="tool" href="tedori.html"><i>手</i><span><b>手取り</b><span>月給と賞与から保険料・税金を引いた手取り</span></span></a><a class="tool" href="hayami.html"><i>表</i><span><b>年収別 早見表</b><span>年収200万〜1000万円の手取りを一覧で比較</span></span></a><a class="tool" href="gekkyu.html"><i>月</i><span><b>月給別 早見表</b><span>月給15万〜50万円の手取りと1年目の手取り</span></span></a><a class="tool" href="zangyo.html"><i>残</i><span><b>残業代（月間）</b><span>1か月の残業時間から残業代を計算</span></span></a><a class="tool" href="bonus.html"><i>賞</i><span><b>ボーナス手取り</b><span>賞与から引かれる保険料と所得税を計算</span></span></a><a class="tool" href="yukyu.html"><i>有</i><span><b>有給日数</b><span>入社日と週の勤務日数から付与日数を計算</span></span></a><a class="tool" href="furusato.html"><i>ふ</i><span><b>ふるさと納税</b><span>年収と家族構成から控除上限額の目安</span></span></a></div>
+</div></section>
+
+<footer><div class="wrap">
+<a class="brand" href="./"><span class="mark" aria-hidden="true">¥</span><span><b>お仕事計算機</b><small>給与・税金のかんたん計算</small></span></a>
+<ul class="fl"><li><a href="./">深夜手当・残業代</a></li><li><a href="shinya-hayami.html">深夜手当 早見表</a></li><li><a href="tedori.html">手取り</a></li><li><a href="hayami.html">年収別 早見表</a></li><li><a href="gekkyu.html">月給別 早見表</a></li><li><a href="zangyo.html">残業代（月間）</a></li><li><a href="bonus.html">ボーナス手取り</a></li><li><a href="yukyu.html">有給日数</a></li><li><a href="furusato.html">ふるさと納税</a></li></ul>
+<p class="legal"><a href="keisan.html">計算方法と出典</a>｜<a href="privacy.html">プライバシーポリシー・免責事項</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Bp9Ni5uNa9fYaEz17XPUYLFUVMpvFXK0lYqE2fHCBM8ocw/viewform" rel="noopener">お問い合わせ</a></p>
+<p>© 2026 お仕事計算機</p>
+</div></footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c887b2f69a37428393b9eaaae33c25c9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
