@@ -173,8 +173,16 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 .exn{grid-column:1/-1;margin:0;font-size:13px;line-height:1.6;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 12px}
 .exn[hidden]{display:none}
 @media(min-width:980px){.calc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}.calc .result{position:sticky;top:120px;grid-template-columns:minmax(0,1fr)}.calc form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* guide */
+.guide{border-top:1px solid var(--line)}
+.prose{max-width:760px}
+.prose h2{margin:40px 0 14px}.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 14px}
+.prose ol,.prose ul{margin:0 0 16px;padding-left:1.4em}.prose li{margin:8px 0}
+.prose .card{padding:8px 16px;margin:0 0 16px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "上限額を超えて寄付するとどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "超えた分は控除されず、自己負担が2,000円より増えます。収入が見込みより減ることもあるため、上限ぎりぎりより少し余裕をもって寄付するのが安心です。"}}, {"@type": "Question", "name": "ワンストップ特例が使えるのは？", "acceptedAnswer": {"@type": "Answer", "text": "確定申告が不要な会社員で、1年間の寄付先が5自治体以内の場合に使えます。医療費控除などで確定申告をする場合は、ふるさと納税も確定申告に含めます。"}}, {"@type": "Question", "name": "2028年度から何が変わる？", "acceptedAnswer": {"@type": "Answer", "text": "令和8年度税制改正で、住民税から差し引かれる特例控除額に193万円の上限が設けられ、2028（令和10）年度以後の住民税から適用されます。2027年以降の寄付で、とても所得の高い人が対象です。"}}, {"@type": "Question", "name": "手取りも計算したい", "acceptedAnswer": {"@type": "Answer", "text": "手取り計算機で、毎月と年間の手取りを計算できます。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "上限額を超えて寄付するとどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "超えた分は控除されず、自己負担が2,000円より増えます。収入が見込みより減ることもあるため、上限ぎりぎりより少し余裕をもって寄付するのが安心です。"}}, {"@type": "Question", "name": "ワンストップ特例が使えるのは？", "acceptedAnswer": {"@type": "Answer", "text": "確定申告が不要な会社員で、1年間の寄付先が5自治体以内の場合に使えます。医療費控除などで確定申告をする場合は、ふるさと納税も確定申告に含めます。"}}, {"@type": "Question", "name": "2028年度から何が変わる？", "acceptedAnswer": {"@type": "Answer", "text": "令和8年度税制改正で、住民税から差し引かれる特例控除額に193万円の上限が設けられ、2028（令和10）年度以後の住民税から適用されます。2027年以降の寄付で、とても所得の高い人が対象です。"}}, {"@type": "Question", "name": "手取りも計算したい", "acceptedAnswer": {"@type": "Answer", "text": "手取り計算機で、毎月と年間の手取りを計算できます。"}}, {"@type": "Question", "name": "iDeCoを使っていると上限額は変わる？", "acceptedAnswer": {"@type": "Answer", "text": "変わります。iDeCoの掛金は全額が所得控除になるため、税金がかかる所得が減り、上限額も下がります。この計算機には入力欄がないため、掛金が多い人は表示より少なめの寄付にしておくと安心です。"}}, {"@type": "Question", "name": "ワンストップ特例の申請期限は？", "acceptedAnswer": {"@type": "Answer", "text": "寄付した翌年の1月10日（必着）です。間に合わなかった場合でも、確定申告をすれば控除を受けられます。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oshigoto-keiisan.com/"},{"@type":"ListItem","position":2,"name":"ふるさと納税 上限額・住民税 控除 計算機","item":"https://oshigoto-keiisan.com/furusato.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ふるさと納税 上限額 計算機","description":"年収と家族構成からふるさと納税の控除上限額の目安を計算します。","url":"https://oshigoto-keiisan.com/furusato.html","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"お仕事計算機","url":"https://oshigoto-keiisan.com/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8902279513273485" crossorigin="anonymous"></script>
@@ -247,6 +255,26 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <p class="lbl" style="margin-top:10px">給与収入のみの会社員として計算しています。扶養家族は上の欄で入力できます。住宅ローン控除や医療費控除がある場合、上限額は変わります。</p>
 <div class="ad"></div>
 </div></section>
+<section class="band guide"><div class="wrap prose"><h2>使い方</h2>
+<ol>
+<li>年収（給与の額面）と年齢を入れます。ボーナスも年収に含めます。</li>
+<li>社会保険料は、源泉徴収票の「社会保険料等の金額」が分かれば入れます。空欄なら年収から自動で概算します。</li>
+<li>配偶者や扶養している家族がいれば入力します。配偶者が配偶者控除の対象でない場合は「なし・共働き」のままにします。</li>
+<li>控除の受け方を選びます。寄付する額を入れると、その額で翌年の住民税がいくら減るかを計算します。</li>
+</ol>
+<h2>計算例：年収500万円・独身の場合</h2>
+<p>35歳・扶養なしで計算すると、上限額の目安は57,668円です。57,000円を寄付すると、自己負担2,000円を除いた55,000円が2027年6月からの住民税から差し引かれ、毎月の住民税が約4,583円ずつ減ります。</p>
+<div class="card scroll"><table><thead><tr><th>年収と家族構成（35歳）</th><th class="r">上限額の目安</th></tr></thead><tbody><tr><td>年収300万円・独身</td><td class="r">28,385円</td></tr><tr><td>年収500万円・独身</td><td class="r">57,668円</td></tr><tr><td>年収500万円・配偶者控除あり</td><td class="r">49,894円</td></tr><tr><td>年収700万円・独身</td><td class="r">108,524円</td></tr></tbody></table></div>
+<p>配偶者控除や扶養控除があると、税金がかかる所得が減るため、上限額も下がります。また、令和8年分から所得税の基礎控除が引き上げられたことで、所得税の税率が10%から5%に下がる人などは、以前の早見表より上限額が少し低く出ることがあります。古い一覧表の金額で寄付すると上限を超えることがあるため、今年の条件で計算し直すと安心です。</p>
+<h2>上限額を超えないためのポイント</h2>
+<ul>
+<li><b>寄付は12月31日まで</b>に決済したものが、その年の分になります。年末に寄付する場合は、その年の年収の見込みで計算してください。</li>
+<li><b>iDeCoの掛金や生命保険料控除</b>など、ほかの所得控除が多いと上限額は下がります。この計算機には入力欄がないため、該当する人は表示より少し少なめに寄付しておくと安心です。</li>
+<li><b>住宅ローン控除で所得税がほとんどない人</b>は、確定申告で受けると所得税から戻るはずの分を受け取れず、負担が2,000円を超えることがあります。ワンストップ特例なら、その分も住民税から差し引かれます。</li>
+<li><b>医療費控除などで確定申告をする</b>と、ワンストップ特例は使えなくなります。その場合は、ふるさと納税の寄付もまとめて申告します。</li>
+</ul>
+<p class="lbl">上限額の計算式と出典は<a href="keisan.html#furusato">計算方法と出典</a>にまとめています。</p>
+</div></section>
 <section class="band alt"><div class="wrap cols">
 <div>
 <h2>いつ、どこから差し引かれる？</h2>
@@ -263,6 +291,8 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <details><summary>ワンストップ特例が使えるのは？</summary><p>確定申告が不要な会社員で、1年間の寄付先が5自治体以内の場合に使えます。医療費控除などで確定申告をする場合は、ふるさと納税も確定申告に含めます。</p></details>
 <details><summary>2028年度から何が変わる？</summary><p>令和8年度税制改正で、住民税から差し引かれる特例控除額に193万円の上限が設けられ、2028（令和10）年度以後の住民税から適用されます。2027年以降の寄付で、とても所得の高い人が対象です。</p></details>
 <details><summary>手取りも計算したい</summary><p><a href="tedori.html">手取り計算機</a>で、毎月と年間の手取りを計算できます。</p></details>
+<details><summary>iDeCoを使っていると上限額は変わる？</summary><p>変わります。iDeCoの掛金は全額が所得控除になるため、税金がかかる所得が減り、上限額も下がります。この計算機には入力欄がないため、掛金が多い人は表示より少なめの寄付にしておくと安心です。</p></details>
+<details><summary>ワンストップ特例の申請期限は？</summary><p>寄付した翌年の1月10日（必着）です。間に合わなかった場合でも、確定申告をすれば控除を受けられます。</p></details>
 </div>
 </div></section>
 <section class="band"><div class="wrap">

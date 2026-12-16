@@ -173,8 +173,16 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 .exn{grid-column:1/-1;margin:0;font-size:13px;line-height:1.6;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 12px}
 .exn[hidden]{display:none}
 @media(min-width:980px){.calc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}.calc .result{position:sticky;top:120px;grid-template-columns:minmax(0,1fr)}.calc form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* guide */
+.guide{border-top:1px solid var(--line)}
+.prose{max-width:760px}
+.prose h2{margin:40px 0 14px}.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 14px}
+.prose ol,.prose ul{margin:0 0 16px;padding-left:1.4em}.prose li{margin:8px 0}
+.prose .card{padding:8px 16px;margin:0 0 16px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ボーナスの手取りは何割？", "acceptedAnswer": {"@type": "Answer", "text": "扶養なしの会社員なら、額面の8割前後が目安です。前月の給与が高い人ほど所得税の率が上がり、手取りの割合は下がります。"}}, {"@type": "Question", "name": "社会保険料に上限はある？", "acceptedAnswer": {"@type": "Answer", "text": "厚生年金は1回の賞与につき150万円、健康保険は年度の累計573万円が上限です（標準賞与額）。"}}, {"@type": "Question", "name": "前月に給与がない場合は？", "acceptedAnswer": {"@type": "Answer", "text": "前月の給与がない場合や、ボーナスが前月給与の10倍を超える場合は、月額表を使う特別な計算になります。この計算機では通常の計算方法で表示しています。"}}, {"@type": "Question", "name": "毎月の手取りも知りたい", "acceptedAnswer": {"@type": "Answer", "text": "手取り計算機で毎月と年間の手取りを計算できます。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ボーナスの手取りは何割？", "acceptedAnswer": {"@type": "Answer", "text": "扶養なしの会社員なら、額面の8割前後が目安です。前月の給与が高い人ほど所得税の率が上がり、手取りの割合は下がります。"}}, {"@type": "Question", "name": "社会保険料に上限はある？", "acceptedAnswer": {"@type": "Answer", "text": "厚生年金は1回の賞与につき150万円、健康保険は年度の累計573万円が上限です（標準賞与額）。"}}, {"@type": "Question", "name": "前月に給与がない場合は？", "acceptedAnswer": {"@type": "Answer", "text": "前月の給与がない場合や、ボーナスが前月給与の10倍を超える場合は、月額表を使う特別な計算になります。この計算機では通常の計算方法で表示しています。"}}, {"@type": "Question", "name": "毎月の手取りも知りたい", "acceptedAnswer": {"@type": "Answer", "text": "手取り計算機で毎月と年間の手取りを計算できます。"}}, {"@type": "Question", "name": "ボーナスにも雇用保険はかかる？", "acceptedAnswer": {"@type": "Answer", "text": "かかります。一般の事業なら、2026年度の本人負担はボーナスの額面の0.5%です。50万円なら2,500円になります。"}}, {"@type": "Question", "name": "夏と冬のボーナスを合わせた手取りは？", "acceptedAnswer": {"@type": "Answer", "text": "前月の給与が夏と冬で違えば率も変わるため、1回ずつ計算して足すのが確実です。毎月の給与と合わせた1年分の手取りは、手取り計算機の「賞与」欄に年間の合計を入れると確認できます。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oshigoto-keiisan.com/"},{"@type":"ListItem","position":2,"name":"ボーナス 手取り計算機","item":"https://oshigoto-keiisan.com/bonus.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ボーナス 手取り計算機","description":"賞与から社会保険料と所得税を差し引いた手取りを計算します。","url":"https://oshigoto-keiisan.com/bonus.html","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"お仕事計算機","url":"https://oshigoto-keiisan.com/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8902279513273485" crossorigin="anonymous"></script>
@@ -234,6 +242,25 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <p class="lbl" style="margin-top:10px">協会けんぽ加入の会社員として計算しています。扶養親族等が4人以上の場合は、国税庁の算出率の表をご確認ください。</p>
 <div class="ad"></div>
 </div></section>
+<section class="band guide"><div class="wrap prose"><h2>使い方</h2>
+<ol>
+<li>ボーナスの額面（支給額）を入れます。</li>
+<li>ボーナスが出る前の月の、給与の総支給額を入れます。ボーナスにかかる所得税の率は、この金額から社会保険料を引いた額で決まります。</li>
+<li>年齢と協会けんぽの都道府県、扶養している家族の人数を選びます。</li>
+</ol>
+<h2>計算例：ボーナス50万円・前月の給与30万円の場合</h2>
+<p>35歳・大阪府・扶養なしで計算すると、手取りは408,459円です。計算は2段階で進みます。</p>
+<div class="card scroll"><table><thead><tr><th>項目</th><th class="r">金額</th></tr></thead><tbody><tr><td>ボーナスの額面</td><td class="r">500,000円</td></tr><tr><td>健康保険</td><td class="r">−25,325円</td></tr><tr><td>子ども・子育て支援金</td><td class="r">−575円</td></tr><tr><td>厚生年金</td><td class="r">−45,750円</td></tr><tr><td>雇用保険</td><td class="r">−2,500円</td></tr><tr><td>社会保険料を引いた額</td><td class="r">425,850円</td></tr><tr><td>所得税（425,850円×4.084%）</td><td class="r">−17,391円</td></tr><tr class="tot"><td>手取り</td><td class="r">408,459円</td></tr></tbody></table></div>
+<p>まず社会保険料（合計74,150円）を差し引き、残った金額に率を掛けて所得税を出します。前月の給与が30万円で扶養なしの場合、率は4.084%です。扶養が2人なら率は2.042%になり、手取りは417,155円に増えます。前月の給与が40万円だと率は8.168%に上がり、手取りは391,067円です。</p>
+<h2>ボーナスの手取りが思ったより少ないときは</h2>
+<ul>
+<li><b>前月の給与が高いほど、率が上がります。</b>前月に残業が多かった場合も、その分だけ所得税の率が上がることがあります。</li>
+<li><b>多く引かれた所得税は、年末調整で精算されます。</b>ボーナスの所得税は前月の給与をもとにした仮の金額で、1年分の税額は12月の年末調整で計算し直されます。</li>
+<li><b>住民税はボーナスからは引かれません。</b>ボーナスの手取りの割合が、毎月の給与より高く見えるのはこのためです。</li>
+<li><b>社会保険料は、1,000円未満を切り捨てた額（標準賞与額）に料率を掛けます。</b>厚生年金は1回150万円、健康保険は年度の合計573万円が上限です。</li>
+</ul>
+<p class="lbl">保険料率と所得税の率の出典は<a href="keisan.html#shakai">計算方法と出典</a>にまとめています。</p>
+</div></section>
 <section class="band alt"><div class="wrap cols">
 <div>
 <h2>ボーナスの所得税は前月の給与で決まる</h2>
@@ -246,6 +273,8 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <details><summary>社会保険料に上限はある？</summary><p>厚生年金は1回の賞与につき150万円、健康保険は年度の累計573万円が上限です（標準賞与額）。</p></details>
 <details><summary>前月に給与がない場合は？</summary><p>前月の給与がない場合や、ボーナスが前月給与の10倍を超える場合は、月額表を使う特別な計算になります。この計算機では通常の計算方法で表示しています。</p></details>
 <details><summary>毎月の手取りも知りたい</summary><p><a href="tedori.html">手取り計算機</a>で毎月と年間の手取りを計算できます。</p></details>
+<details><summary>ボーナスにも雇用保険はかかる？</summary><p>かかります。一般の事業なら、2026年度の本人負担はボーナスの額面の0.5%です。50万円なら2,500円になります。</p></details>
+<details><summary>夏と冬のボーナスを合わせた手取りは？</summary><p>前月の給与が夏と冬で違えば率も変わるため、1回ずつ計算して足すのが確実です。毎月の給与と合わせた1年分の手取りは、<a href="tedori.html">手取り計算機</a>の「賞与」欄に年間の合計を入れると確認できます。</p></details>
 </div>
 </div></section>
 <section class="band"><div class="wrap">

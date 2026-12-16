@@ -173,8 +173,16 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 .exn{grid-column:1/-1;margin:0;font-size:13px;line-height:1.6;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 12px}
 .exn[hidden]{display:none}
 @media(min-width:980px){.calc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}.calc .result{position:sticky;top:120px;grid-template-columns:minmax(0,1fr)}.calc form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* guide */
+.guide{border-top:1px solid var(--line)}
+.prose{max-width:760px}
+.prose h2{margin:40px 0 14px}.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 14px}
+.prose ol,.prose ul{margin:0 0 16px;padding-left:1.4em}.prose li{margin:8px 0}
+.prose .card{padding:8px 16px;margin:0 0 16px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アルバイト・パートも有給はもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "はい。6か月継続して働き、出勤率が8割以上なら付与されます。週の勤務日数が少ない場合は、日数に応じて少なく付与されます（比例付与）。"}}, {"@type": "Question", "name": "有給休暇はいつまで使える？", "acceptedAnswer": {"@type": "Answer", "text": "付与された日から2年で時効になります。そのため、最大で2年分（フルタイムなら最大40日）をためることができます。"}}, {"@type": "Question", "name": "年5日の取得義務とは？", "acceptedAnswer": {"@type": "Answer", "text": "年10日以上付与される人は、付与日から1年以内に5日以上取得させることが会社に義務づけられています。"}}, {"@type": "Question", "name": "有給を使った日の給料は？", "acceptedAnswer": {"@type": "Answer", "text": "通常の賃金、平均賃金、標準報酬日額のいずれかで支払われます。どれになるかは就業規則で決められています。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アルバイト・パートも有給はもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "はい。6か月継続して働き、出勤率が8割以上なら付与されます。週の勤務日数が少ない場合は、日数に応じて少なく付与されます（比例付与）。"}}, {"@type": "Question", "name": "有給休暇はいつまで使える？", "acceptedAnswer": {"@type": "Answer", "text": "付与された日から2年で時効になります。そのため、最大で2年分（フルタイムなら最大40日）をためることができます。"}}, {"@type": "Question", "name": "年5日の取得義務とは？", "acceptedAnswer": {"@type": "Answer", "text": "年10日以上付与される人は、付与日から1年以内に5日以上取得させることが会社に義務づけられています。"}}, {"@type": "Question", "name": "有給を使った日の給料は？", "acceptedAnswer": {"@type": "Answer", "text": "通常の賃金、平均賃金、標準報酬日額のいずれかで支払われます。どれになるかは就業規則で決められています。"}}, {"@type": "Question", "name": "退職前に残った有給を使える？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。有給は働く人が日を指定して取るもので、会社が日をずらせるのは退職日までの範囲だけです。そのため、退職前にまとめて取ることを会社が断るのは難しいとされています。"}}, {"@type": "Question", "name": "使わなかった有給は買い取ってもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "原則としてできません。ただし、時効で消える日数、退職時に残った日数、法律の日数を超えて会社が独自に付与した日数を買い取ることは、違法ではないとされています。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oshigoto-keiisan.com/"},{"@type":"ListItem","position":2,"name":"有給休暇 日数 計算機","item":"https://oshigoto-keiisan.com/yukyu.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"有給休暇 日数 計算機","description":"入社日と週の勤務日数から有給休暇の付与日数を計算します。","url":"https://oshigoto-keiisan.com/yukyu.html","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"お仕事計算機","url":"https://oshigoto-keiisan.com/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8902279513273485" crossorigin="anonymous"></script>
@@ -228,6 +236,25 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <p class="lbl">出勤率8割以上を前提に計算しています。有給休暇の時効は2年のため、前年に付与された分は今年まで使えます。</p>
 <div class="ad"></div>
 </div></section>
+<section class="band guide"><div class="wrap prose"><h2>使い方</h2>
+<ol>
+<li>入社日を入れます。試用期間も勤続期間に含めます。</li>
+<li>基準日には、はじめは今日の日付が入っています。先の日付にすると、その日に何日の有給があるかを確認できます。</li>
+<li>週の所定労働日数を選びます。週4日以下でも週30時間以上働いている場合は、チェックを入れるとフルタイムと同じ日数で計算します。</li>
+</ol>
+<h2>計算例：2024年4月1日に入社した場合</h2>
+<p>週5日勤務なら、最初の有給は6か月後の2024年10月1日に10日付与され、その後は毎年10月1日に増えていきます。週3日勤務の場合は、日数が少なくなります（比例付与）。</p>
+<div class="card scroll"><table><thead><tr><th>付与日</th><th class="r">勤続</th><th class="r">週5日</th><th class="r">週3日</th></tr></thead><tbody><tr><td>2024年10月1日</td><td class="r">6か月</td><td class="r">10日</td><td class="r">5日</td></tr><tr><td>2025年10月1日</td><td class="r">1年6か月</td><td class="r">11日</td><td class="r">6日</td></tr><tr><td>2026年10月1日</td><td class="r">2年6か月</td><td class="r">12日</td><td class="r">6日</td></tr><tr><td>2027年10月1日</td><td class="r">3年6か月</td><td class="r">14日</td><td class="r">8日</td></tr></tbody></table></div>
+<p>2026年12月16日の時点で1日も使っていなければ、前年に付与された11日と今年の12日を合わせて、最大23日を使えます。2025年10月1日に付与された11日分は、2027年9月30日を過ぎると時効で消えます。週3日勤務なら、同じ時点で最大12日です。</p>
+<h2>会社のルールで日数が変わるとき</h2>
+<ul>
+<li><b>付与日をそろえている会社</b>：入社日に関係なく、毎年4月1日などにまとめて付与する会社もあります。法律より早く付与する仕組みなので、この計算より付与日が早く、日数が多くなることがあります。</li>
+<li><b>出勤率が8割に届かなかった年</b>は、その年の付与がありません。育児休業や産前産後休業、仕事中のけがで休んだ期間、有給を取った日は、出勤したものとして数えます。</li>
+<li><b>使う順番</b>：多くの会社では、前年に付与された古い日数から先に使う扱いです。就業規則に書かれていることがあります。</li>
+<li><b>時間単位の取得</b>は、労使協定がある場合に、年5日分まで認められています。</li>
+</ul>
+<p class="lbl">付与日数の根拠は<a href="keisan.html#yukyu">計算方法と出典</a>にまとめています。</p>
+</div></section>
 <section class="band alt"><div class="wrap cols">
 <div>
 <h2>付与日数の一覧</h2>
@@ -240,6 +267,8 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <details><summary>有給休暇はいつまで使える？</summary><p>付与された日から2年で時効になります。そのため、最大で2年分（フルタイムなら最大40日）をためることができます。</p></details>
 <details><summary>年5日の取得義務とは？</summary><p>年10日以上付与される人は、付与日から1年以内に5日以上取得させることが会社に義務づけられています。</p></details>
 <details><summary>有給を使った日の給料は？</summary><p>通常の賃金、平均賃金、標準報酬日額のいずれかで支払われます。どれになるかは就業規則で決められています。</p></details>
+<details><summary>退職前に残った有給を使える？</summary><p>使えます。有給は働く人が日を指定して取るもので、会社が日をずらせるのは退職日までの範囲だけです。そのため、退職前にまとめて取ることを会社が断るのは難しいとされています。</p></details>
+<details><summary>使わなかった有給は買い取ってもらえる？</summary><p>原則としてできません。ただし、時効で消える日数、退職時に残った日数、法律の日数を超えて会社が独自に付与した日数を買い取ることは、違法ではないとされています。</p></details>
 </div>
 </div></section>
 <section class="band"><div class="wrap">

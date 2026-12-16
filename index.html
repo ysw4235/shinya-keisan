@@ -187,8 +187,16 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 .exn{grid-column:1/-1;margin:0;font-size:13px;line-height:1.6;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 12px}
 .exn[hidden]{display:none}
 @media(min-width:980px){.calc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}.calc .result{position:sticky;top:120px;grid-template-columns:minmax(0,1fr)}.calc form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* guide */
+.guide{border-top:1px solid var(--line)}
+.prose{max-width:760px}
+.prose h2{margin:40px 0 14px}.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 14px}
+.prose ol,.prose ul{margin:0 0 16px;padding-left:1.4em}.prose li{margin:8px 0}
+.prose .card{padding:8px 16px;margin:0 0 16px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アルバイト・パートも深夜手当はもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "はい。雇用形態に関係なく、22時〜翌5時に働いた分には25%以上の割増が必要です。"}}, {"@type": "Question", "name": "休憩時間はどう扱われる？", "acceptedAnswer": {"@type": "Answer", "text": "休憩中は労働時間に含まれないため、割増も付きません。この計算機では休憩開始時刻から指定した分数を差し引きます。"}}, {"@type": "Question", "name": "管理職でも深夜手当は出る？", "acceptedAnswer": {"@type": "Answer", "text": "労基法上の管理監督者は時間外・休日の割増の対象外ですが、深夜割増は対象になります。"}}, {"@type": "Question", "name": "月給制の場合はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "月給（通勤手当・家族手当・住宅手当などを除く）を月平均所定労働時間で割って1時間あたりの賃金を出します。月平均所定労働時間は「（365日 − 年間休日）× 1日の所定労働時間 ÷ 12」で求められます。所定時間内の深夜労働は月給に含まれない25%分、残業と法定休日はそれぞれ125%・135%（深夜が重なると150%・160%）が上乗せされます。1日の所定労働時間は8時間として計算しています。"}}, {"@type": "Question", "name": "週40時間を超えた分は？", "acceptedAnswer": {"@type": "Answer", "text": "週40時間超も時間外労働ですが、この計算機は1日単位の計算のため含めていません。月60時間超の50%も別途ご確認ください。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アルバイト・パートも深夜手当はもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "はい。雇用形態に関係なく、22時〜翌5時に働いた分には25%以上の割増が必要です。"}}, {"@type": "Question", "name": "休憩時間はどう扱われる？", "acceptedAnswer": {"@type": "Answer", "text": "休憩中は労働時間に含まれないため、割増も付きません。この計算機では休憩開始時刻から指定した分数を差し引きます。"}}, {"@type": "Question", "name": "管理職でも深夜手当は出る？", "acceptedAnswer": {"@type": "Answer", "text": "労基法上の管理監督者は時間外・休日の割増の対象外ですが、深夜割増は対象になります。"}}, {"@type": "Question", "name": "月給制の場合はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "月給（通勤手当・家族手当・住宅手当などを除く）を月平均所定労働時間で割って1時間あたりの賃金を出します。月平均所定労働時間は「（365日 − 年間休日）× 1日の所定労働時間 ÷ 12」で求められます。所定時間内の深夜労働は月給に含まれない25%分、残業と法定休日はそれぞれ125%・135%（深夜が重なると150%・160%）が上乗せされます。1日の所定労働時間は8時間として計算しています。"}}, {"@type": "Question", "name": "週40時間を超えた分は？", "acceptedAnswer": {"@type": "Answer", "text": "週40時間超も時間外労働ですが、この計算機は1日単位の計算のため含めていません。月60時間超の50%も別途ご確認ください。"}}, {"@type": "Question", "name": "深夜手当は何分単位で計算される？", "acceptedAnswer": {"@type": "Answer", "text": "1分単位が原則です。1日ごとの端数を切り捨てることはできませんが、1か月の時間外・休日・深夜の合計に30分未満の端数がある場合は切り捨て、30分以上を1時間に切り上げる方法は認められています。"}}, {"@type": "Question", "name": "日付をまたいで働いた日は、どちらの日の勤務になる？", "acceptedAnswer": {"@type": "Answer", "text": "続けて働いた場合は、出勤した日の1日の勤務として扱います。たとえば17時〜翌2時の勤務は、出勤した日の勤務です。ただし翌日が法定休日の場合、0時以降は休日労働になります。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"深夜手当・残業代 計算機","description":"時給・月給と勤務時間から深夜割増・時間外・法定休日の割増賃金を計算します。","url":"https://oshigoto-keiisan.com/","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"お仕事計算機","url":"https://oshigoto-keiisan.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"お仕事計算機","alternateName":"給与・税金のかんたん計算","url":"https://oshigoto-keiisan.com/","inLanguage":"ja"}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8902279513273485" crossorigin="anonymous"></script>
@@ -268,6 +276,26 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <div class="ad"></div>
 </div></section>
 
+<section class="band guide"><div class="wrap prose"><h2>使い方</h2>
+<ol>
+<li>「時給」か「月給」を選びます。月給の場合は、月給と月平均所定労働時間を入れると、1時間あたりの賃金が表示されます。</li>
+<li>出勤と退勤の時刻を選びます。退勤が出勤より早い時刻なら、日付をまたぐ勤務として計算します。よくある勤務は、上のボタン（日勤・遅番・夜勤など）でまとめて入力できます。</li>
+<li>休憩の分数と、休憩に入った時刻を入れます。休憩が22時以降にかかると深夜の時間が減るため、開始時刻も結果に影響します。</li>
+<li>法定休日（週1日の休日）に出勤した日は、チェックを入れます。</li>
+</ol>
+<h2>計算例：時給1,200円で17時〜翌2時に働いた場合</h2>
+<p>21時から60分の休憩を取ると、実際に働いた時間は8時間です。このうち22時〜翌2時の4時間が深夜にあたり、時給1,200円に25%が上乗せされて1,500円になります。</p>
+<div class="card scroll"><table><thead><tr><th>区分</th><th class="r">時間</th><th class="r">時給</th><th class="r">金額</th></tr></thead><tbody><tr><td>通常（17時〜21時）</td><td class="r">4時間</td><td class="r">1,200円</td><td class="r">4,800円</td></tr><tr><td>深夜（22時〜翌2時）</td><td class="r">4時間</td><td class="r">1,500円</td><td class="r">6,000円</td></tr><tr class="tot"><td>合計</td><td class="r">8時間</td><td class="r"></td><td class="r">10,800円</td></tr></tbody></table></div>
+<p>深夜手当にあたる割増分は、この日だけで1,200円です。同じシフトで月20日働くと、割増分だけで月24,000円になります。この日が法定休日だった場合は、休日の35%に深夜の25%が重なり、合計は14,160円になります。</p>
+<h2>給与明細と見比べるときのポイント</h2>
+<ul>
+<li><b>労働時間は1分単位が原則です。</b>1日ごとに15分や30分単位で切り捨てることは認められていません。1か月の合計で30分未満を切り捨て、30分以上を1時間に切り上げる処理は認められています。</li>
+<li><b>深夜手当は「時給×0.25×深夜の時間」です。</b>給与明細では、深夜に働いた時間の基本の賃金と、25%の割増分が別の行に書かれていることがよくあります。</li>
+<li><b>1日8時間を超えた深夜は50%になります。</b>長い夜勤では、後半の時間ほど割増率が高くなります。</li>
+<li><b>週40時間や月60時間を超えたかどうかは、1日分の計算では分かりません。</b>1か月の残業時間をまとめて計算したい場合は<a href="zangyo.html">残業代 計算機（1か月分）</a>を使ってください。</li>
+</ul>
+<p class="lbl">割増率の根拠と計算式は<a href="keisan.html#shinya">計算方法と出典</a>にまとめています。</p>
+</div></section>
 <section class="band alt"><div class="wrap cols">
 <div>
 <h2>割増率は重なると足し算になる</h2>
@@ -290,6 +318,8 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <details><summary>管理職でも深夜手当は出る？</summary><p>労基法上の管理監督者は時間外・休日の割増の対象外ですが、深夜割増は対象になります。</p></details>
 <details><summary>月給制の場合はどう計算する？</summary><p>月給（通勤手当・家族手当・住宅手当などを除く）を月平均所定労働時間で割って1時間あたりの賃金を出します。月平均所定労働時間は「（365日 − 年間休日）× 1日の所定労働時間 ÷ 12」で求められます。所定時間内の深夜労働は月給に含まれない25%分、残業と法定休日はそれぞれ125%・135%（深夜が重なると150%・160%）が上乗せされます。1日の所定労働時間は8時間として計算しています。</p></details>
 <details><summary>週40時間を超えた分は？</summary><p>週40時間超も時間外労働ですが、この計算機は1日単位の計算のため含めていません。月60時間超の50%も別途ご確認ください。</p></details>
+<details><summary>深夜手当は何分単位で計算される？</summary><p>1分単位が原則です。1日ごとの端数を切り捨てることはできませんが、1か月の時間外・休日・深夜の合計に30分未満の端数がある場合は切り捨て、30分以上を1時間に切り上げる方法は認められています。</p></details>
+<details><summary>日付をまたいで働いた日は、どちらの日の勤務になる？</summary><p>続けて働いた場合は、出勤した日の1日の勤務として扱います。たとえば17時〜翌2時の勤務は、出勤した日の勤務です。ただし翌日が法定休日の場合、0時以降は休日労働になります。</p></details>
 </div>
 </div></section>
 

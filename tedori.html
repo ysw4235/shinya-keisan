@@ -163,8 +163,16 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 .exn{grid-column:1/-1;margin:0;font-size:13px;line-height:1.6;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 12px}
 .exn[hidden]{display:none}
 @media(min-width:980px){.calc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}.calc .result{position:sticky;top:120px;grid-template-columns:minmax(0,1fr)}.calc form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* guide */
+.guide{border-top:1px solid var(--line)}
+.prose{max-width:760px}
+.prose h2{margin:40px 0 14px}.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 14px}
+.prose ol,.prose ul{margin:0 0 16px;padding-left:1.4em}.prose li{margin:8px 0}
+.prose .card{padding:8px 16px;margin:0 0 16px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手取りは額面の何割くらい？", "acceptedAnswer": {"@type": "Answer", "text": "扶養なしの会社員なら、おおむね額面の75〜80%が目安です。年収が上がるほど税率が上がるため、手取り率は下がっていきます。"}}, {"@type": "Question", "name": "社会人1年目は手取りが多いのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "住民税は前の年の所得をもとに翌年6月から引かれるためです。働き始めた年の翌年6月から住民税の天引きが始まり、手取りが減ります。"}}, {"@type": "Question", "name": "40歳になると手取りが減る？", "acceptedAnswer": {"@type": "Answer", "text": "40歳から64歳までは介護保険料が加わるため、その分手取りが減ります。"}}, {"@type": "Question", "name": "通勤手当は税金がかかる？", "acceptedAnswer": {"@type": "Answer", "text": "通勤手当は月15万円まで所得税・住民税がかかりませんが、社会保険料の計算には含まれます。"}}, {"@type": "Question", "name": "計算結果が給与明細と違うのは？", "acceptedAnswer": {"@type": "Answer", "text": "実際の社会保険料は標準報酬月額の等級で決まり、所得税は源泉徴収税額表や扶養人数、年末調整で変わります。住民税も前年の所得で決まるため、この計算はあくまで目安です。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手取りは額面の何割くらい？", "acceptedAnswer": {"@type": "Answer", "text": "扶養なしの会社員なら、おおむね額面の75〜80%が目安です。年収が上がるほど税率が上がるため、手取り率は下がっていきます。"}}, {"@type": "Question", "name": "社会人1年目は手取りが多いのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "住民税は前の年の所得をもとに翌年6月から引かれるためです。働き始めた年の翌年6月から住民税の天引きが始まり、手取りが減ります。"}}, {"@type": "Question", "name": "40歳になると手取りが減る？", "acceptedAnswer": {"@type": "Answer", "text": "40歳から64歳までは介護保険料が加わるため、その分手取りが減ります。"}}, {"@type": "Question", "name": "通勤手当は税金がかかる？", "acceptedAnswer": {"@type": "Answer", "text": "通勤手当は月15万円まで所得税・住民税がかかりませんが、社会保険料の計算には含まれます。"}}, {"@type": "Question", "name": "計算結果が給与明細と違うのは？", "acceptedAnswer": {"@type": "Answer", "text": "実際の社会保険料は標準報酬月額の等級で決まり、所得税は源泉徴収税額表や扶養人数、年末調整で変わります。住民税も前年の所得で決まるため、この計算はあくまで目安です。"}}, {"@type": "Question", "name": "昇給したのに手取りが増えないのは？", "acceptedAnswer": {"@type": "Answer", "text": "社会保険料と住民税が、少し遅れて昇給分に合わせて上がるためです。保険料は、大きな昇給なら変わった月から4か月目、それ以外は9月分から見直されます。住民税は翌年6月から上がります。昇給の直後は手取りが増えても、その後に少し下がることがあります。"}}, {"@type": "Question", "name": "年収や月給ごとの手取りを一覧で見たい", "acceptedAnswer": {"@type": "Answer", "text": "年収別 早見表で年収200万〜1000万円、月給別 早見表で月給15万〜50万円の手取りを比べられます。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oshigoto-keiisan.com/"},{"@type":"ListItem","position":2,"name":"手取り計算機","item":"https://oshigoto-keiisan.com/tedori.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"手取り計算機","description":"月給・賞与・年齢・都道府県から社会保険料と税金を差し引いた手取りを計算します。","url":"https://oshigoto-keiisan.com/tedori.html","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"お仕事計算機","url":"https://oshigoto-keiisan.com/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8902279513273485" crossorigin="anonymous"></script>
@@ -241,6 +249,26 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <div class="ad"></div>
 </div></section>
 
+<section class="band guide"><div class="wrap prose"><h2>使い方</h2>
+<ol>
+<li>毎月の総支給額（基本給・残業代・手当を合わせた、引かれる前の金額）を入れます。通勤手当がある場合は、その金額を「うち通勤手当」にも入れます。</li>
+<li>ボーナスがある場合は、年間の合計を入れると年間の手取りに反映されます。</li>
+<li>年齢と、会社が加入している協会けんぽの都道府県を選びます。健康保険の料率は都道府県ごとに違います。</li>
+<li>扶養している配偶者や家族がいれば入力します。働き始めた年で、まだ住民税が引かれていない人は「社会人1年目」にチェックを入れます。</li>
+</ol>
+<h2>計算例：月給30万円・35歳・大阪府の場合</h2>
+<p>扶養なし・ボーナスなしで計算すると、毎月の手取りは239,319円、額面に対する割合は79.8%です。</p>
+<div class="card scroll"><table><thead><tr><th>項目</th><th class="r">毎月</th></tr></thead><tbody><tr><td>額面</td><td class="r">300,000円</td></tr><tr><td>健康保険</td><td class="r">−15,195円</td></tr><tr><td>子ども・子育て支援金</td><td class="r">−345円</td></tr><tr><td>厚生年金</td><td class="r">−27,450円</td></tr><tr><td>雇用保険</td><td class="r">−1,500円</td></tr><tr><td>所得税</td><td class="r">−3,683円</td></tr><tr><td>住民税</td><td class="r">−12,508円</td></tr><tr class="tot"><td>手取り</td><td class="r">239,319円</td></tr></tbody></table></div>
+<p>引かれる額は合計60,681円で、そのうち約7割（44,490円）が社会保険料です。同じ条件で42歳になると介護保険料2,430円が加わり、手取りは237,272円になります。社会人1年目で住民税がまだない場合は251,827円です。</p>
+<h2>給与明細と金額が合わないときは</h2>
+<ul>
+<li><b>社会保険料は標準報酬月額で決まります。</b>毎年4〜6月の給与の平均で決まり、9月分（多くの会社では10月に支払われる給与）から1年間使われます。春に残業が多いと、秋からの保険料が上がります。この計算機は等級を使わず、その月の総支給額から近似しています。</li>
+<li><b>2026年中の毎月の所得税は、少し多めに引かれています。</b>所得税の基礎控除は令和8年分から引き上げられましたが、毎月の源泉徴収に使う税額表は2026年中は従来のままです。この計算機は1年分の所得税を12で割った金額を表示しているため、給与明細の所得税より少なく出ることがあります。差額は12月の年末調整で戻ります。</li>
+<li><b>住民税は前の年の所得で決まります。</b>6月から翌年5月まで同じ額が引かれるため、昇給や転職の直後は、この計算結果と実際の住民税がずれます。</li>
+<li><b>健康保険組合に加入している会社</b>では、料率が協会けんぽと違うため、手取りも少し変わります。</li>
+</ul>
+<p class="lbl">保険料率と税額の計算方法は<a href="keisan.html#shakai">計算方法と出典</a>にまとめています。</p>
+</div></section>
 <section class="band alt"><div class="wrap cols">
 <div>
 <h2>給料から引かれるもの</h2>
@@ -264,6 +292,8 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <details><summary>40歳になると手取りが減る？</summary><p>40歳から64歳までは介護保険料が加わるため、その分手取りが減ります。</p></details>
 <details><summary>通勤手当は税金がかかる？</summary><p>通勤手当は月15万円まで所得税・住民税がかかりませんが、社会保険料の計算には含まれます。</p></details>
 <details><summary>計算結果が給与明細と違うのは？</summary><p>実際の社会保険料は標準報酬月額の等級で決まり、所得税は源泉徴収税額表や扶養人数、年末調整で変わります。住民税も前年の所得で決まるため、この計算はあくまで目安です。</p></details>
+<details><summary>昇給したのに手取りが増えないのは？</summary><p>社会保険料と住民税が、少し遅れて昇給分に合わせて上がるためです。保険料は、大きな昇給なら変わった月から4か月目、それ以外は9月分から見直されます。住民税は翌年6月から上がります。昇給の直後は手取りが増えても、その後に少し下がることがあります。</p></details>
+<details><summary>年収や月給ごとの手取りを一覧で見たい</summary><p><a href="hayami.html">年収別 早見表</a>で年収200万〜1000万円、<a href="gekkyu.html">月給別 早見表</a>で月給15万〜50万円の手取りを比べられます。</p></details>
 </div>
 </div></section>
 

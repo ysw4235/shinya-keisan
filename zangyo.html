@@ -173,8 +173,16 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 .exn{grid-column:1/-1;margin:0;font-size:13px;line-height:1.6;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 12px}
 .exn[hidden]{display:none}
 @media(min-width:980px){.calc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}.calc .result{position:sticky;top:120px;grid-template-columns:minmax(0,1fr)}.calc form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* guide */
+.guide{border-top:1px solid var(--line)}
+.prose{max-width:760px}
+.prose h2{margin:40px 0 14px}.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 14px}
+.prose ol,.prose ul{margin:0 0 16px;padding-left:1.4em}.prose li{margin:8px 0}
+.prose .card{padding:8px 16px;margin:0 0 16px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "月給制の1時間あたりの賃金は？", "acceptedAnswer": {"@type": "Answer", "text": "月給（通勤手当・家族手当・住宅手当などを除く）を月平均所定労働時間で割って求めます。月平均所定労働時間は「（365日 − 年間休日）× 1日の所定労働時間 ÷ 12」です。"}}, {"@type": "Question", "name": "時間外労働とは？", "acceptedAnswer": {"@type": "Answer", "text": "1日8時間・週40時間を超えて働いた時間です。会社の所定労働時間が7時間の場合、7〜8時間の部分は法定内残業となり、割増が付かないこともあります。"}}, {"@type": "Question", "name": "固定残業代（みなし残業）がある場合は？", "acceptedAnswer": {"@type": "Answer", "text": "固定残業代に含まれる時間を超えた分は、別途支払う必要があります。この計算結果から固定残業代を差し引いた額が、追加で受け取れる目安です。"}}, {"@type": "Question", "name": "1日ごとに計算したい場合は？", "acceptedAnswer": {"@type": "Answer", "text": "深夜手当・残業代 計算機で、出勤・退勤時刻から1日分を計算できます。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "月給制の1時間あたりの賃金は？", "acceptedAnswer": {"@type": "Answer", "text": "月給（通勤手当・家族手当・住宅手当などを除く）を月平均所定労働時間で割って求めます。月平均所定労働時間は「（365日 − 年間休日）× 1日の所定労働時間 ÷ 12」です。"}}, {"@type": "Question", "name": "時間外労働とは？", "acceptedAnswer": {"@type": "Answer", "text": "1日8時間・週40時間を超えて働いた時間です。会社の所定労働時間が7時間の場合、7〜8時間の部分は法定内残業となり、割増が付かないこともあります。"}}, {"@type": "Question", "name": "固定残業代（みなし残業）がある場合は？", "acceptedAnswer": {"@type": "Answer", "text": "固定残業代に含まれる時間を超えた分は、別途支払う必要があります。この計算結果から固定残業代を差し引いた額が、追加で受け取れる目安です。"}}, {"@type": "Question", "name": "1日ごとに計算したい場合は？", "acceptedAnswer": {"@type": "Answer", "text": "深夜手当・残業代 計算機で、出勤・退勤時刻から1日分を計算できます。"}}, {"@type": "Question", "name": "残業は月に何時間までできる？", "acceptedAnswer": {"@type": "Answer", "text": "36協定を結んでいても、原則は月45時間・年360時間までです。特別条項がある場合でも、年720時間以内、時間外と休日労働の合計が月100時間未満、2〜6か月の平均が80時間以内に収める必要があります。"}}, {"@type": "Question", "name": "月60時間を超えた分は、休みに変えられる？", "acceptedAnswer": {"@type": "Answer", "text": "労使協定があれば、60時間を超えた部分の割増のうち上乗せされた25%分の代わりに、有給の代替休暇を取ることができます。休暇を取らなかった場合は、50%の割増賃金が支払われます。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oshigoto-keiisan.com/"},{"@type":"ListItem","position":2,"name":"残業代 計算機（1か月分）","item":"https://oshigoto-keiisan.com/zangyo.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"残業代 計算機","description":"1か月の残業時間から月60時間超・深夜・休日を含む残業代を計算します。","url":"https://oshigoto-keiisan.com/zangyo.html","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"お仕事計算機","url":"https://oshigoto-keiisan.com/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8902279513273485" crossorigin="anonymous"></script>
@@ -239,6 +247,26 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 </div>
 <div class="ad"></div>
 </div></section>
+<section class="band guide"><div class="wrap prose"><h2>使い方</h2>
+<ol>
+<li>給与形態を選び、時給、または月給と月平均所定労働時間を入れます。月給には基本給と毎月決まって支払われる手当を含め、通勤手当や家族手当などは除きます。</li>
+<li>1か月の時間外労働（1日8時間・週40時間を超えた時間）の合計を入れ、そのうち22時〜翌5時だった時間も入れます。</li>
+<li>法定休日に働いた時間と、そのうちの深夜の時間を入れます。法定休日の時間は、月60時間の計算には含めません。</li>
+<li>残業ではない所定の勤務時間中に深夜があれば、最後の欄に入れます。夜勤のシフトがある人向けの項目です。</li>
+</ol>
+<h2>計算例：月給25万円で月70時間残業した場合</h2>
+<p>月平均所定労働時間を160時間とすると、1時間あたりの賃金は250,000円÷160時間＝1,562.5円です。残業70時間のうち10時間が22時以降だった場合は、次のようになります。</p>
+<div class="card scroll"><table><thead><tr><th>区分</th><th class="r">割増率</th><th class="r">時間</th><th class="r">金額</th></tr></thead><tbody><tr><td>時間外（60時間まで）</td><td class="r">125%</td><td class="r">60時間</td><td class="r">117,188円</td></tr><tr><td>時間外（60時間超）</td><td class="r">150%</td><td class="r">10時間</td><td class="r">23,438円</td></tr><tr><td>深夜の加算</td><td class="r">25%</td><td class="r">10時間</td><td class="r">3,906円</td></tr><tr class="tot"><td>合計</td><td class="r"></td><td class="r"></td><td class="r">144,532円</td></tr></tbody></table></div>
+<p>60時間を超えた10時間は割増率が25%から50%に上がるため、同じ10時間でも125%で計算した場合より約3,900円多くなります。残業が月60時間を超えた月は、給与明細の時間外手当がこの2つの区分に分かれているかを見ておくと安心です。</p>
+<h2>月平均所定労働時間と、よくある勘違い</h2>
+<ul>
+<li><b>月平均所定労働時間</b>は「（365日−年間休日）×1日の所定労働時間÷12」で求めます。年間休日120日・1日8時間なら（365−120）×8÷12＝約163.3時間です。就業規則や雇用契約書に書かれていることもあります。</li>
+<li><b>割増の計算から外せる手当</b>は、家族手当・通勤手当・別居手当・子女教育手当・住宅手当・臨時に支払われた賃金・1か月を超える期間ごとに支払われる賃金の7つだけです。役職手当や資格手当は含めて計算します。住宅手当なども、全員に一律の額で支払われている場合は外せません。</li>
+<li><b>法定内残業</b>：所定労働時間が7時間の会社で8時間働いた場合、7〜8時間の1時間には法律上の割増が付かないことがあります。この計算機の「時間外労働」には、8時間を超えた分だけを入れてください。</li>
+<li><b>固定残業代</b>がある場合は、この計算結果が固定残業代を上回った分が、別に支払われるべき金額の目安になります。</li>
+</ul>
+<p class="lbl">割増率の根拠と計算式は<a href="keisan.html#shinya">計算方法と出典</a>にまとめています。</p>
+</div></section>
 <section class="band alt"><div class="wrap cols">
 <div>
 <h2>月60時間を超えると割増率が上がる</h2>
@@ -258,6 +286,8 @@ button:active,.tabs a:active,.tool:active,.seg span:active,.presets .p:active{tr
 <details><summary>時間外労働とは？</summary><p>1日8時間・週40時間を超えて働いた時間です。会社の所定労働時間が7時間の場合、7〜8時間の部分は法定内残業となり、割増が付かないこともあります。</p></details>
 <details><summary>固定残業代（みなし残業）がある場合は？</summary><p>固定残業代に含まれる時間を超えた分は、別途支払う必要があります。この計算結果から固定残業代を差し引いた額が、追加で受け取れる目安です。</p></details>
 <details><summary>1日ごとに計算したい場合は？</summary><p><a href="./">深夜手当・残業代 計算機</a>で、出勤・退勤時刻から1日分を計算できます。</p></details>
+<details><summary>残業は月に何時間までできる？</summary><p>36協定を結んでいても、原則は月45時間・年360時間までです。特別条項がある場合でも、年720時間以内、時間外と休日労働の合計が月100時間未満、2〜6か月の平均が80時間以内に収める必要があります。</p></details>
+<details><summary>月60時間を超えた分は、休みに変えられる？</summary><p>労使協定があれば、60時間を超えた部分の割増のうち上乗せされた25%分の代わりに、有給の代替休暇を取ることができます。休暇を取らなかった場合は、50%の割増賃金が支払われます。</p></details>
 </div>
 </div></section>
 <section class="band"><div class="wrap">
